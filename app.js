@@ -1,17 +1,30 @@
 (function () {
-  // Theme toggle. The choice is remembered in this browser only.
+  // Theme: dark by default. The choice is remembered in this browser only.
   const root = document.documentElement;
   const btn = document.getElementById("theme");
   try {
     const saved = localStorage.getItem("theme");
-    if (saved) root.dataset.theme = saved;
-  } catch (e) { /* storage blocked: follow the system theme */ }
+    if (saved === "light" || saved === "dark") root.dataset.theme = saved;
+  } catch (e) { /* storage blocked: stay on the default */ }
   btn.addEventListener("click", () => {
-    const dark = root.dataset.theme === "dark" ||
-      (!root.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
-    root.dataset.theme = dark ? "light" : "dark";
+    root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
     try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
   });
+
+  // Local time in the footer.
+  const clock = document.getElementById("clock");
+  const tick = () => {
+    clock.textContent = new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit" }).format(new Date());
+  };
+  tick();
+  setInterval(tick, 30000);
+
+  function el(tag, cls, text) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
 
   // Repos kept off the page. The site itself, and repos the owner has chosen to hide.
   const HIDDEN = new Set(["kamalsoft.github.io", "kamalsoft", "fleetapp", "m3u-editor"]);
@@ -31,35 +44,24 @@
   const lang = document.getElementById("lang");
   let repos = [];
 
-  function el(tag, cls, text) {
-    const n = document.createElement(tag);
-    if (cls) n.className = cls;
-    if (text !== undefined) n.textContent = text;
-    return n;
-  }
-
-  function card(r) {
+  function repoRow(r) {
     const note = HIGHLIGHT[r.name];
-    const article = el("article", "card" + (note ? " highlight" : ""));
-    if (note) article.append(el("p", "badge", "Featured"));
-    article.append(el("h3", "", r.name), el("p", "", r.description || "No description yet."));
-
-    const meta = el("div", "meta");
-    meta.append(
-      el("span", "lang", r.language || "Other"),
-      el("span", "", "★ " + r.stargazers_count)
-    );
-    const links = el("div", "links");
-    links.append(Object.assign(el("a", "btn", "Repository"), {
-      href: r.html_url, target: "_blank", rel: "noopener"
-    }));
+    const item = el("li", "row-item" + (note ? " highlight" : ""));
+    const main = el("div", "row-main");
+    if (note) main.append(el("p", "badge", "Featured · " + note));
+    const h = el("h3");
+    h.append(Object.assign(el("a", "", r.name), { href: r.html_url, target: "_blank", rel: "noopener" }));
+    main.append(h, el("p", "", r.description || "No description yet."));
+    const meta = el("div", "row-meta");
+    meta.append(el("span", "lang", r.language || "Other"), el("span", "", "★ " + r.stargazers_count));
+    main.append(meta);
+    const links = el("div", "row-links");
     if (/^https?:\/\//.test(r.homepage || "")) {
-      links.append(Object.assign(el("a", "btn primary", "Live site"), {
-        href: r.homepage, target: "_blank", rel: "noopener"
-      }));
+      links.append(Object.assign(el("a", "btn primary", "Live site"), { href: r.homepage, target: "_blank", rel: "noopener" }));
     }
-    article.append(meta, links);
-    return article;
+    links.append(Object.assign(el("a", "btn", "Repository"), { href: r.html_url, target: "_blank", rel: "noopener" }));
+    item.append(main, links);
+    return item;
   }
 
   function render() {
@@ -68,7 +70,7 @@
     const list = repos.filter(r =>
       (!l || r.language === l) &&
       (!term || (r.name + " " + (r.description || "")).toLowerCase().includes(term)));
-    grid.replaceChildren(...list.map(card));
+    grid.replaceChildren(...list.map(repoRow));
     status.textContent = list.length ? "" : "No projects match. Try another search.";
   }
 
@@ -84,8 +86,7 @@
       render();
     })
     .catch(() => {
-      status.textContent = "Projects could not be loaded right now. " +
-        "Browse them directly at github.com/kamalsoft.";
+      status.textContent = "Projects could not be loaded right now. Browse them directly at github.com/kamalsoft.";
     });
 
   q.addEventListener("input", render);
@@ -94,24 +95,25 @@
   // Articles from dev.to. The public API needs no key.
   const articles = document.getElementById("articles");
   const astatus = document.getElementById("articles-status");
+  const dateFmt = new Intl.DateTimeFormat(undefined, { year: "numeric", month: "short", day: "numeric" });
   fetch("https://dev.to/api/articles?username=kamalsoft&per_page=100")
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(list => {
       if (!list.length) { astatus.textContent = "No articles yet."; return; }
       articles.replaceChildren(...list.map(a => {
-        const item = el("article", "skill");
+        const item = el("li", "row-item");
+        const main = el("div", "row-main");
         const h = el("h3");
-        h.append(Object.assign(el("a", "", a.title), {
-          href: a.url, target: "_blank", rel: "noopener"
-        }));
-        const tags = el("p", "tags");
+        h.append(Object.assign(el("a", "", a.title), { href: a.url, target: "_blank", rel: "noopener" }));
+        main.append(el("p", "kind", dateFmt.format(new Date(a.published_at))), h, el("p", "", a.description || ""));
+        const tags = el("div", "tags");
         tags.append(...(a.tag_list || []).map(t => el("span", "", t)));
-        item.append(h, el("p", "", a.description || ""), tags);
+        main.append(tags);
+        item.append(main);
         return item;
       }));
     })
     .catch(() => {
-      astatus.textContent = "Articles could not be loaded right now. " +
-        "Read them directly at dev.to/kamalsoft.";
+      astatus.textContent = "Articles could not be loaded right now. Read them directly at dev.to/kamalsoft.";
     });
 })();
