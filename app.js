@@ -24,6 +24,23 @@
     try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
   }));
 
+  // Content eases in as it scrolls into view. Without JavaScript, or with reduced motion, everything stays visible.
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    const targets = [...document.querySelectorAll(".section-head, .index-item, .chips li, .about-photo, .about-text, .facts div, .contact-links li")];
+    const ease = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("in");
+        ease.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    targets.forEach((n, i) => {
+      n.classList.add("reveal");
+      n.style.setProperty("--d", ((i % 6) * 0.06).toFixed(2) + "s");
+      ease.observe(n);
+    });
+  }
+
   // Masked line reveal: the intro statement rises into place as it scrolls in.
   const io = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
     entries.forEach(entry => {

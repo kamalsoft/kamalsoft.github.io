@@ -389,3 +389,13 @@ input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1p
 
 /* Secondary heading inside a section, e.g. LinkedIn posts under Writing */
 .subhead { margin: 56px 0 0; font-family: var(--sans); font-size: var(--t-md); font-weight: 600; }
+
+/* Smooth scrolling: anchors land below the fixed header, and content eases in as it scrolls into view */
+html { scroll-padding-top: 88px; }
+section[id] { scroll-margin-top: 88px; }
+.reveal { transition: opacity .8s var(--ease-hover), transform .8s var(--ease-hover); transition-delay: var(--d, 0s); }
+.js .reveal:not(.in) { opacity: 0; transform: translateY(18px); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .js .reveal:not(.in) { transition: none; opacity: 1; transform: none; }
+}
