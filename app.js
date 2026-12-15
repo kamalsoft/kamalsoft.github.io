@@ -124,6 +124,16 @@
     "skills-expand-your-team-with-copilot": "GitHub Skills exercise on working with the Copilot cloud agent as a team.",
     "buddy": "Hands-free voice assistant for the Fitbit Versa 4, built on an Alexa skill, a FastAPI bridge and Gemini."
   };
+  // Live sites hosted on GitHub Pages, for repos whose homepage field is not set.
+  const LIVE_SITES = {
+    "KTamilCalendar": "https://kamalsoft.github.io/KTamilCalendar/",
+    "TamilLearning": "https://kamalsoft.github.io/TamilLearning/",
+    "sudoku": "https://kamalsoft.github.io/sudoku/",
+    "mathCrossWord": "https://kamalsoft.github.io/mathCrossWord/",
+    "macOS-cheat-sheet": "https://kamalsoft.github.io/macOS-cheat-sheet/",
+    "holidaydeals": "https://kamalsoft.github.io/holidaydeals/",
+    "gitTracker": "https://kamalsoft.github.io/gitTracker/"
+  };
   const PAGE = 10;
 
   // Projects: public repos from the GitHub API. Private repos never appear here.
@@ -146,8 +156,9 @@
     const meta = el("div", "index-meta");
     meta.append(el("span", "lang", r.language || "Other"), el("span", "", "★ " + r.stargazers_count));
     const actions = el("div", "index-actions");
-    if (/^https?:\/\//.test(r.homepage || "")) {
-      actions.append(Object.assign(el("a", "btn primary", "Live site"), { href: r.homepage, target: "_blank", rel: "noopener" }));
+    const live = r.homepage || LIVE_SITES[r.name] || "";
+    if (/^https?:\/\//.test(live)) {
+      actions.append(Object.assign(el("a", "btn primary", "Live site"), { href: live, target: "_blank", rel: "noopener" }));
     }
     actions.append(Object.assign(el("a", "btn", "Repository"), { href: r.html_url, target: "_blank", rel: "noopener" }));
     item.append(title, meta, actions);
