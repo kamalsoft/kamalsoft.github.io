@@ -210,7 +210,7 @@ p { margin: 0 0 1em; max-width: 66ch; }
 .facts { display: grid; margin: 40px 0 0; border-top: 1px solid var(--rule); }
 .facts div { display: grid; gap: 4px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
 .facts dt { color: var(--muted); font-size: var(--t-sm); }
-.facts dd { margin: 0; font-family: var(--display); font-size: var(--t-md); font-weight: 600; }
+.facts dd { margin: 0; font-family: var(--sans); font-size: var(--t-md); font-weight: 600; }
 
 /* Index list: rows separated by hairlines, title left and metadata right, hover reveal */
 .index-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule); }
@@ -399,3 +399,18 @@ section[id] { scroll-margin-top: 88px; }
 @media (prefers-reduced-motion: reduce) {
   .reveal, .js .reveal:not(.in) { transition: none; opacity: 1; transform: none; }
 }
+
+/* Footer is always dark, so its lines use a light tone in both themes */
+.site-footer { --rule: rgba(255, 255, 255, 0.22); }
+
+/* Footer controls match the pill links: same font, same rounded shape */
+.btn { font-family: inherit; }
+.foot-bottom .theme-toggle { border-radius: 999px; padding: 10px 20px; font-weight: 400; }
+
+/* Theme switch: a moon icon inside the drawer */
+.theme-icon { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; margin-top: 8px; justify-self: start; border: 1px solid var(--on-dark); border-radius: 999px; background: transparent; color: var(--on-dark); cursor: pointer; }
+.theme-icon:hover { background: var(--on-dark); color: var(--dark); }
+
+/* Long titles in Writing read better in the text face; the first article keeps its larger size */
+#writing .index-title h3 { font-family: var(--sans); font-size: clamp(1.2rem, 1.8vw, 1.5rem); font-weight: 600; }
+#writing .index-item:first-child .index-title h3 { font-size: clamp(1.4rem, 2.2vw, 1.75rem); }
