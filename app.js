@@ -13,6 +13,9 @@
     try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
   });
 
+  // Repos kept off the page. The site itself, and repos the owner has chosen to hide.
+  const HIDDEN = new Set(["kamalsoft.github.io", "fleetapp"]);
+
   // Repos pinned to the top, with a note on why each matters.
   const HIGHLIGHT = {
     "repo-security-auditor": "Audits repos, skills, hooks and MCP servers for risk before you adopt them.",
@@ -72,7 +75,7 @@
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(data => {
       repos = data
-        .filter(r => !r.private && r.name !== "kamalsoft.github.io")
+        .filter(r => !r.private && !HIDDEN.has(r.name))
         .sort((a, b) => (!!HIGHLIGHT[b.name] - !!HIGHLIGHT[a.name]) ||
           b.stargazers_count - a.stargazers_count || a.name.localeCompare(b.name));
       const langs = [...new Set(repos.map(r => r.language).filter(Boolean))].sort();
