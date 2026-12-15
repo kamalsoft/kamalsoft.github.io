@@ -90,4 +90,28 @@
 
   q.addEventListener("input", render);
   lang.addEventListener("change", render);
+
+  // Articles from dev.to. The public API needs no key.
+  const articles = document.getElementById("articles");
+  const astatus = document.getElementById("articles-status");
+  fetch("https://dev.to/api/articles?username=kamalsoft&per_page=100")
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(list => {
+      if (!list.length) { astatus.textContent = "No articles yet."; return; }
+      articles.replaceChildren(...list.map(a => {
+        const item = el("article", "skill");
+        const h = el("h3");
+        h.append(Object.assign(el("a", "", a.title), {
+          href: a.url, target: "_blank", rel: "noopener"
+        }));
+        const tags = el("p", "tags");
+        tags.append(...(a.tag_list || []).map(t => el("span", "", t)));
+        item.append(h, el("p", "", a.description || ""), tags);
+        return item;
+      }));
+    })
+    .catch(() => {
+      astatus.textContent = "Articles could not be loaded right now. " +
+        "Read them directly at dev.to/kamalsoft.";
+    });
 })();
