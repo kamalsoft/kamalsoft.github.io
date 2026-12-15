@@ -281,16 +281,16 @@ input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1p
 /* Footer: dark, overlaps the page and parallaxes up into place */
 .site-footer { background: var(--dark); color: var(--on-dark); overflow: hidden; }
 .footer-inner {
-  padding: clamp(72px, 10vw, 128px) var(--gutter) 32px; max-width: var(--wrap); margin: 0 auto;
+  padding: 48px var(--gutter) 24px; max-width: var(--wrap); margin: 0 auto;
   will-change: transform;
 }
-.js .footer-inner { transform: translateY(-35%); }
+.js .footer-inner { transform: translateY(-24px); }
 .footer-rule {
   position: relative; border-top: 1px solid var(--rule); padding-top: 24px; margin-bottom: 28px;
 }
 .footer-rule .magnet-sm { position: absolute; right: 0; top: -60px; background: var(--accent); }
-.foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 32px; }
-.footer-pills { list-style: none; padding: 0; margin: 0 0 40px; display: flex; flex-wrap: wrap; gap: 10px; }
+.foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 24px; }
+.footer-pills { list-style: none; padding: 0; margin: 0 0 28px; display: flex; flex-wrap: wrap; gap: 10px; }
 .footer-pills a {
   display: inline-block; padding: 10px 20px; border: 1px solid var(--rule); border-radius: 999px;
   color: var(--on-dark); text-decoration: none; font-size: var(--t-sm);
@@ -347,3 +347,6 @@ input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1p
 }
 .to-top:hover { background: var(--accent-hover); }
 .is-scrolled .to-top { opacity: 1; visibility: visible; transform: none; }
+
+/* The contact block sits right above the footer, so it needs less bottom space */
+.section.contact { padding-bottom: 48px; }

@@ -89,7 +89,7 @@
     if (!reduceMotion && footerInner) {
       const r = footerInner.parentElement.getBoundingClientRect();
       const p = Math.min(1, Math.max(0, (innerHeight - r.top) / innerHeight));
-      footerInner.style.transform = "translateY(" + (-35 * (1 - p)).toFixed(2) + "%)";
+      footerInner.style.transform = "translateY(" + (-24 * (1 - p)).toFixed(1) + "px)";
     }
     ticking = false;
   }
