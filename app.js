@@ -3,6 +3,7 @@
   const body = document.body;
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = matchMedia("(pointer: fine)").matches;
+  const systemDark = matchMedia("(prefers-color-scheme: dark)");
   root.classList.add("js");
 
   function el(tag, cls, text) {
@@ -12,24 +13,29 @@
     return n;
   }
 
-  // Theme: light by default. The choice is remembered in this browser only.
-  const themeBtn = document.getElementById("theme");
+  // Theme: follows the system setting until the visitor picks one. The choice is remembered in this browser.
+  const isDark = () => (root.dataset.theme ? root.dataset.theme === "dark" : systemDark.matches);
   try {
-    if (localStorage.getItem("theme") === "dark") root.dataset.theme = "dark";
-  } catch (e) { /* storage blocked: stay on the default */ }
-  themeBtn.addEventListener("click", () => {
-    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    const saved = localStorage.getItem("theme");
+    if (saved === "light" || saved === "dark") root.dataset.theme = saved;
+  } catch (e) { /* storage blocked: follow the system */ }
+  document.querySelectorAll(".theme-toggle").forEach(btn => btn.addEventListener("click", () => {
+    root.dataset.theme = isDark() ? "light" : "dark";
     try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
-  });
+  }));
 
-  // Preloader: lift the curtain once the page is ready.
+  // Preloader: shown once per visit, then lifted when the page is ready.
   const preloader = document.getElementById("preloader");
+  let seen = false;
+  try { seen = sessionStorage.getItem("intro-seen") === "1"; } catch (e) {}
   const lift = () => {
     preloader.classList.add("done");
     setTimeout(() => preloader.classList.add("gone"), 1200);
+    try { sessionStorage.setItem("intro-seen", "1"); } catch (e) {}
   };
-  if (document.readyState === "complete") setTimeout(lift, reduceMotion ? 0 : 500);
-  else window.addEventListener("load", () => setTimeout(lift, reduceMotion ? 0 : 500));
+  if (seen || reduceMotion) preloader.classList.add("gone");
+  else if (document.readyState === "complete") setTimeout(lift, 500);
+  else window.addEventListener("load", () => setTimeout(lift, 500));
 
   // Masked line reveal: the intro statement rises into place as it scrolls in.
   const io = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
@@ -42,11 +48,15 @@
       io.unobserve(entry.target);
     });
   }, { threshold: 0.3 }) : null;
-  document.querySelectorAll(".statement").forEach(s => io ? io.observe(s) : s.querySelectorAll(".line-inner").forEach(n => n.classList.add("in")));
+  document.querySelectorAll(".statement").forEach(s => {
+    if (io) io.observe(s);
+    else s.querySelectorAll(".line-inner").forEach(n => n.classList.add("in"));
+  });
 
-  // Full-screen drawer. Escape or any link closes it.
+  // Drawer: a modal dialog. Focus stays inside while it is open; Escape or a link closes it.
   const menu = document.getElementById("menu");
   const menuBtn = document.getElementById("menu-btn");
+  const isOpen = () => menu.classList.contains("open");
   function setMenu(open) {
     if (open) {
       menu.hidden = false;
@@ -54,21 +64,32 @@
       menu.querySelector("a").focus();
     } else {
       menu.classList.remove("open");
-      setTimeout(() => { if (!menu.classList.contains("open")) menu.hidden = true; }, reduceMotion ? 0 : 800);
+      setTimeout(() => { if (!isOpen()) menu.hidden = true; }, reduceMotion ? 0 : 800);
       menuBtn.focus();
     }
     menuBtn.setAttribute("aria-expanded", String(open));
     menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    body.classList.toggle("menu-open", open);
   }
-  menuBtn.addEventListener("click", () => setMenu(menu.hidden || !menu.classList.contains("open")));
-  menu.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
-  menu.addEventListener("click", e => { if (e.target === menu) setMenu(false); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && menu.classList.contains("open")) setMenu(false); });
+  menuBtn.addEventListener("click", () => setMenu(!isOpen()));
+  menu.addEventListener("click", e => {
+    if (e.target.closest("a")) setMenu(false);
+    else if (e.target === menu) setMenu(false);
+  });
+  document.addEventListener("keydown", e => {
+    if (!isOpen()) return;
+    if (e.key === "Escape") { setMenu(false); return; }
+    if (e.key !== "Tab") return;
+    const items = [...menu.querySelectorAll("a, button")];
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
 
   // Scroll: show the floating menu button past the first screen, parallax the footer, and drive the marquee.
-  const hero = document.querySelector(".hero");
   const track = document.querySelector(".track");
-  const footer = document.querySelector(".footer-inner");
+  const footerInner = document.querySelector(".footer-inner");
   let lastY = scrollY;
   let velocity = 0;
   let boost = 0;
@@ -76,16 +97,13 @@
 
   function frame() {
     const y = scrollY;
-    const delta = y - lastY;
+    velocity = y - lastY;
     lastY = y;
-    velocity = delta;
-
     body.classList.toggle("is-scrolled", y > innerHeight);
-
-    if (!reduceMotion && footer) {
-      const r = footer.parentElement.getBoundingClientRect();
+    if (!reduceMotion && footerInner) {
+      const r = footerInner.parentElement.getBoundingClientRect();
       const p = Math.min(1, Math.max(0, (innerHeight - r.top) / innerHeight));
-      footer.style.transform = "translateY(" + (-35 * (1 - p)).toFixed(2) + "%)";
+      footerInner.style.transform = "translateY(" + (-35 * (1 - p)).toFixed(2) + "%)";
     }
     ticking = false;
   }
@@ -133,13 +151,16 @@
     "skills-expand-your-team-with-copilot": "GitHub Skills exercise on working with the Copilot cloud agent as a team.",
     "buddy": "Hands-free voice assistant for the Fitbit Versa 4, built on an Alexa skill, a FastAPI bridge and Gemini."
   };
+  const PAGE = 10;
 
   // Projects: public repos from the GitHub API. Private repos never appear here.
   const grid = document.getElementById("grid");
   const status = document.getElementById("status");
+  const more = document.getElementById("grid-more");
   const q = document.getElementById("q");
   const lang = document.getElementById("lang");
   let repos = [];
+  let shown = PAGE;
 
   function repoRow(r) {
     const note = HIGHLIGHT[r.name];
@@ -160,16 +181,20 @@
     return item;
   }
 
-  function render() {
+  function render(resetPage) {
+    if (resetPage) shown = PAGE;
     const term = q.value.trim().toLowerCase();
     const l = lang.value;
     const list = repos.filter(r =>
       (!l || r.language === l) &&
       (!term || (r.name + " " + (r.description || "")).toLowerCase().includes(term)));
-    grid.replaceChildren(...list.map(repoRow));
-    status.textContent = list.length ? "" : "No projects match. Try another search.";
+    grid.replaceChildren(...list.slice(0, shown).map(repoRow));
+    more.hidden = list.length <= shown;
+    status.textContent = list.length ? "Showing " + Math.min(shown, list.length) + " of " + list.length + " projects." : "No projects match. Try another search.";
   }
+  more.addEventListener("click", () => { shown += PAGE; render(false); });
 
+  status.textContent = "Loading projects…";
   fetch("https://api.github.com/users/kamalsoft/repos?per_page=100&type=public&sort=updated")
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(data => {
@@ -179,24 +204,27 @@
           b.stargazers_count - a.stargazers_count || a.name.localeCompare(b.name));
       const langs = [...new Set(repos.map(r => r.language).filter(Boolean))].sort();
       lang.append(...langs.map(x => el("option", "", x)));
-      render();
+      render(true);
     })
     .catch(() => {
       status.textContent = "Projects could not be loaded right now. Browse them directly at github.com/kamalsoft.";
     });
 
-  q.addEventListener("input", render);
-  lang.addEventListener("change", render);
+  q.addEventListener("input", () => render(true));
+  lang.addEventListener("change", () => render(true));
 
-  // Writing: articles from dev.to. The public API needs no key.
+  // Writing: articles from dev.to. The public API needs no key. The same title published twice is shown once.
   const articles = document.getElementById("articles");
   const astatus = document.getElementById("articles-status");
   const dateFmt = new Intl.DateTimeFormat(undefined, { year: "numeric", month: "short", day: "numeric" });
   fetch("https://dev.to/api/articles?username=kamalsoft&per_page=100")
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(list => {
-      if (!list.length) { astatus.textContent = "No articles yet."; return; }
-      articles.replaceChildren(...list.map(a => {
+      const seenTitles = new Set();
+      const unique = list.filter(a => !seenTitles.has(a.title) && seenTitles.add(a.title));
+      if (!unique.length) { astatus.textContent = "No articles yet."; return; }
+      astatus.textContent = "";
+      articles.replaceChildren(...unique.map(a => {
         const item = el("li", "index-item");
         const title = el("div", "index-title");
         const h = el("h3");

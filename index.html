@@ -8,6 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23455ce9'/%3E%3Ctext x='16' y='21' font-family='Arial' font-size='13' font-weight='700' text-anchor='middle' fill='white'%3EKK%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kamaleshwaran Kothandan, Systems Architect and Open-Source AI Engineer">
+  <meta property="og:description" content="Local-first AI software, developer tooling, AI agent skills and edge systems.">
+  <meta property="og:url" content="https://kamalsoft.github.io/">
+  <meta property="og:image" content="https://kamalsoft.github.io/kamalesh-photo.jpeg">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -19,8 +25,16 @@
     <svg class="curve" viewBox="0 0 100 12" preserveAspectRatio="none" focusable="false"><path d="M0 0 H100 V8 Q50 16 0 8 Z"/></svg>
   </div>
 
-  <header class="site-header" id="top-bar">
-    <a class="wordmark" href="#top">Kamaleshwaran K.</a>
+  <header class="site-header">
+    <div class="brand">
+      <a class="wordmark" href="#top">Kamaleshwaran K.</a>
+      <ul class="header-social">
+        <li><a href="https://www.linkedin.com/in/kamalesh-k-3b55a518/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/kamalsoft" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://dev.to/kamalsoft" target="_blank" rel="noopener">dev.to</a></li>
+        <li><a href="https://www.youtube.com/@openSourceGenie" target="_blank" rel="noopener">YouTube</a></li>
+      </ul>
+    </div>
     <nav class="inline-nav" aria-label="Main">
       <a href="#work">Work</a>
       <a href="#projects">Projects</a>
@@ -29,11 +43,6 @@
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
-    <div class="header-actions">
-      <button class="theme" type="button" id="theme" aria-label="Switch colour theme" title="Switch colour theme">
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-      </button>
-    </div>
   </header>
 
   <!-- Floating menu button, shown after scrolling a full screen (always on phones) -->
@@ -43,7 +52,7 @@
 
   <!-- Off-canvas drawer -->
   <div class="menu" id="menu" hidden>
-    <div class="menu-panel">
+    <div class="menu-panel" role="dialog" aria-modal="true" aria-label="Menu">
       <nav aria-label="Sections">
         <ul class="menu-links">
           <li><a href="#top">Home</a></li>
@@ -58,17 +67,18 @@
       </nav>
       <div class="menu-social">
         <p class="menu-label">Socials</p>
-        <ul>
-          <li><a href="https://www.linkedin.com/in/kamalesh-k-3b55a518/" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="https://github.com/kamalsoft" target="_blank" rel="noopener">GitHub</a></li>
-          <li><a href="https://dev.to/kamalsoft" target="_blank" rel="noopener">dev.to</a></li>
-          <li><a href="https://www.youtube.com/@openSourceGenie" target="_blank" rel="noopener">YouTube</a></li>
-        </ul>
+        <ul class="menu-social-list">
+        <li><a href="https://www.linkedin.com/in/kamalesh-k-3b55a518/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/kamalsoft" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://dev.to/kamalsoft" target="_blank" rel="noopener">dev.to</a></li>
+        <li><a href="https://www.youtube.com/@openSourceGenie" target="_blank" rel="noopener">YouTube</a></li>
+      </ul>
       </div>
+      <button class="btn theme-toggle" type="button" aria-label="Switch colour theme">Switch theme</button>
     </div>
   </div>
 
-  <main id="main">
+  
 
     <!-- Hero -->
     <section class="hero" id="top">
@@ -76,6 +86,12 @@
         <span class="pill">Open to conversations</span>
         <a class="scroll-cue" href="#intro">Scroll <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
       </div>
+      <ul class="hero-social">
+        <li><a href="https://www.linkedin.com/in/kamalesh-k-3b55a518/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/kamalsoft" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://dev.to/kamalsoft" target="_blank" rel="noopener">dev.to</a></li>
+        <li><a href="https://www.youtube.com/@openSourceGenie" target="_blank" rel="noopener">YouTube</a></li>
+      </ul>
       <h1>
         <span class="line-mask"><span class="line-inner">Kamaleshwaran</span></span>
         <span class="line-mask"><span class="line-inner">Kothandan</span></span>
@@ -172,8 +188,9 @@
         <label class="sr" for="lang">Filter by language</label>
         <select id="lang"><option value="">All languages</option></select>
       </div>
-      <p id="status" class="status" role="status"></p>
+      <p id="status" class="status" role="status">Loading projects…</p>
       <ul id="grid" class="index-list"></ul>
+      <button id="grid-more" class="btn more" type="button" hidden>Show more projects</button>
     </section>
 
     <!-- AI skills -->
@@ -220,7 +237,7 @@
         <h2 id="writing-title">Writing</h2>
         <p class="lede-small">Articles on dev.to, loaded live. <a href="https://dev.to/kamalsoft" target="_blank" rel="noopener">All posts on dev.to</a></p>
       </header>
-      <p id="articles-status" class="status" role="status"></p>
+      <p id="articles-status" class="status" role="status">Loading articles…</p>
       <ul id="articles" class="index-list"></ul>
     </section>
 
@@ -266,7 +283,7 @@
     <div class="footer-inner">
       <p class="footer-name">Kamaleshwaran Kothandan</p>
       <div class="footer-rule">
-        <a class="magnet magnet-sm" href="#top"><span>Top</span></a>
+        <a class="magnet magnet-sm" href="#top"><span>Back to top</span></a>
       </div>
       <ul class="footer-pills">
         <li><a href="https://www.linkedin.com/in/kamalesh-k-3b55a518/" target="_blank" rel="noopener">LinkedIn</a></li>
@@ -274,7 +291,10 @@
         <li><a href="https://dev.to/kamalsoft" target="_blank" rel="noopener">dev.to</a></li>
         <li><a href="https://www.youtube.com/@openSourceGenie" target="_blank" rel="noopener">YouTube</a></li>
       </ul>
-      <p class="copy">© Kamaleshwaran Kothandan</p>
+      <div class="foot-bottom">
+        <p class="copy">© Kamaleshwaran Kothandan</p>
+        <button class="btn theme-toggle" type="button" aria-label="Switch colour theme">Switch theme</button>
+      </div>
     </div>
   </footer>
 
