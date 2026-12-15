@@ -360,7 +360,7 @@ input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1p
 
 /* Live figures */
 .stats {
-  margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px;
+  margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px;
   max-width: var(--wrap); padding: 32px max(var(--gutter), calc((100% - var(--wrap)) / 2 + var(--gutter)));
   border-bottom: 1px solid var(--rule);
 }

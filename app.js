@@ -180,7 +180,6 @@
           b.stargazers_count - a.stargazers_count || a.name.localeCompare(b.name));
       const langs = [...new Set(repos.map(r => r.language).filter(Boolean))].sort();
       lang.append(...langs.map(x => el("option", "", x)));
-      setStat("stat-projects", repos.length);
       setStat("stat-languages", langs.length);
       render(true);
     })
