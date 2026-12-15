@@ -20,9 +20,22 @@
   const lang = document.getElementById("lang");
   let repos = [];
 
+  // Repos pinned to the top, with a note on why each matters.
+  const HIGHLIGHT = {
+    "repo-security-auditor": "Audits repos, skills, hooks and MCP servers for risk before you adopt them.",
+    "skills-create-applications-with-the-copilot-cli": "GitHub Skills exercise: building applications with the Copilot CLI.",
+    "skills-expand-your-team-with-copilot": "GitHub Skills exercise: working with the Copilot cloud agent as a team."
+  };
+
   function card(r) {
     const el = document.createElement("article");
-    el.className = "card";
+    el.className = "card" + (HIGHLIGHT[r.name] ? " highlight" : "");
+    if (HIGHLIGHT[r.name]) {
+      const badge = document.createElement("p");
+      badge.className = "badge";
+      badge.textContent = "Highlighted · " + HIGHLIGHT[r.name];
+      el.append(badge);
+    }
     const h = document.createElement("h3");
     h.textContent = r.name;
     const p = document.createElement("p");
@@ -62,7 +75,8 @@
     .then(data => {
       repos = data
         .filter(r => !r.private && r.name !== "kamalsoft.github.io")
-        .sort((a, b) => b.stargazers_count - a.stargazers_count || a.name.localeCompare(b.name));
+        .sort((a, b) => (!!HIGHLIGHT[b.name] - !!HIGHLIGHT[a.name]) ||
+          b.stargazers_count - a.stargazers_count || a.name.localeCompare(b.name));
       const langs = [...new Set(repos.map(r => r.language).filter(Boolean))].sort();
       lang.append(...langs.map(x => Object.assign(document.createElement("option"), { value: x, textContent: x })));
       render();
