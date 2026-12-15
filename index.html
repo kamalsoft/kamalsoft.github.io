@@ -3,84 +3,133 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kamaleshwaran Kothandan — Systems Architect & Open-Source AI Engineer</title>
-  <meta name="description" content="Systems architect and open-source AI engineer building local-first AI software, developer tooling and privacy-focused edge systems.">
+  <title>Kamaleshwaran Kothandan, Systems Architect and Open-Source AI Engineer</title>
+  <meta name="description" content="Systems architect and open-source AI engineer. Local-first AI software, developer tooling, AI agent skills and edge systems that run without cloud dependencies.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="nav">
-    <a class="brand" href="#top">Kamaleshwaran K.</a>
+  <header class="site-header">
+    <a class="mark" href="#top" aria-label="Kamaleshwaran Kothandan, home">KK</a>
     <nav aria-label="Main">
       <a href="#about">About</a>
-      <a href="#skills">Skills</a>
+      <a href="#skills">AI skills</a>
       <a href="#products">Products</a>
       <a href="#projects">Projects</a>
       <a href="#contact">Contact</a>
     </nav>
-    <button class="theme" type="button" id="theme" aria-label="Toggle colour theme">☾</button>
+    <button class="theme" type="button" id="theme" aria-label="Switch colour theme">Theme</button>
   </header>
 
   <main id="main">
+
+    <!-- Hero -->
     <section class="hero" id="top">
-      <p class="eyebrow">Systems Architect &amp; Open-Source AI Engineer</p>
-      <h1>Kamaleshwaran Kothandan</h1>
-      <p class="lead">I build local-first AI software, developer tooling, and privacy-focused edge systems that run without cloud dependencies.</p>
-      <div class="actions">
-        <a class="btn primary" href="#projects">View projects</a>
-        <a class="btn" href="https://github.com/kamalsoft" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="#contact">Contact</a>
+      <div class="hero-text">
+        <h1>Kamaleshwaran Kothandan</h1>
+        <p class="role">Systems Architect and Open-Source AI Engineer</p>
+        <p class="lede">I build local-first AI software, developer tooling, and privacy-focused edge systems that run without cloud dependencies.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">View projects</a>
+          <a class="btn" href="https://github.com/kamalsoft" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="#contact">Contact</a>
+        </div>
+      </div>
+
+      <figure class="stack" aria-label="Layered architecture diagram for local-first AI systems">
+        <svg viewBox="0 0 320 300" role="img" aria-hidden="true" focusable="false">
+          <g class="layer" style="--i:0"><rect x="20" y="16" width="280" height="44" rx="4"/><text x="36" y="43">Application</text></g>
+          <g class="layer" style="--i:1"><rect x="20" y="72" width="280" height="44" rx="4"/><text x="36" y="99">Intelligence</text></g>
+          <g class="layer" style="--i:2"><rect x="20" y="128" width="280" height="44" rx="4"/><text x="36" y="155">Indexing</text></g>
+          <g class="layer" style="--i:3"><rect x="20" y="184" width="280" height="44" rx="4"/><text x="36" y="211">Storage</text></g>
+          <g class="layer" style="--i:4"><rect x="20" y="240" width="280" height="44" rx="4"/><text x="36" y="267">Infrastructure</text></g>
+        </svg>
+        <figcaption>Layers of a local-first vector system, as built in Resonique. Everything runs on your own hardware.</figcaption>
+      </figure>
+    </section>
+
+    <!-- About -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <header class="section-head">
+        <h2 id="about-title">About</h2>
+      </header>
+      <p class="pull">I architect resilient, high-throughput enterprise platforms and build local-first AI tools designed for speed, privacy, and zero cloud dependency.</p>
+
+      <div class="about-cols">
+        <div>
+          <h3>Enterprise</h3>
+          <p>As a Senior Technology Analyst and Systems Architect, I specialize in modernizing mission-critical Microsoft ecosystems: ASP.NET, .NET 8 and Azure. My work covers enterprise architecture, Domain-Driven Design and distributed microservices, plus API governance with WSO2 and secure, high-volume payment processing with the Aurus framework.</p>
+          <p>I focus on reducing technical debt, enforcing security guardrails, and making systems scale cleanly under real-world load.</p>
+        </div>
+        <div>
+          <h3>Open source</h3>
+          <p>I build open-source tooling for local-first AI, agentic workflows and systems-level developer experience. I believe powerful AI should run fast, privately, and directly on local or edge hardware, without mandatory cloud round-trips.</p>
+        </div>
+      </div>
+
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Senior Technology Analyst and Systems Architect</dd></div>
+        <div><dt>Focus</dt><dd>Enterprise modernization, local-first AI, agent tooling</dd></div>
+        <div><dt>Hardware</dt><dd>Raspberry Pi, ESP32 and BLE, Linux</dd></div>
+      </dl>
+    </section>
+
+    <!-- AI skills -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <header class="section-head">
+        <h2 id="skills-title">AI skills</h2>
+        <p class="lede-small">Agent skills I have written or used, for coding agents that follow the Agent Skills format. Each one does a single job well.</p>
+      </header>
+      <div class="skill-list">
+        <article class="skill">
+          <h3><a href="https://github.com/kamalsoft/repo-security-auditor" target="_blank" rel="noopener">repo-security-auditor</a></h3>
+          <p>Reads a repository or third-party skill without running it, then returns a verdict before you adopt it: reject, review before use, use with controls, or use. It also checks skills, hooks and MCP servers.</p>
+          <p class="tags"><span>Security</span><span>Python</span><span>Audit</span></p>
+        </article>
+        <article class="skill">
+          <h3><a href="https://github.com/kamalsoft/pc-skill" target="_blank" rel="noopener">pc-skill</a></h3>
+          <p>Documentation-first project planning. Turns an idea into architecture documents and a single build brief that a coding agent can carry out in one run.</p>
+          <p class="tags"><span>Planning</span><span>Architecture</span><span>PowerShell</span></p>
+        </article>
+        <article class="skill">
+          <h3><a href="https://github.com/kamalsoft/skills-create-applications-with-the-copilot-cli" target="_blank" rel="noopener">Creating applications with the Copilot CLI</a></h3>
+          <p>A GitHub Skills exercise on building applications from the terminal with Copilot CLI.</p>
+          <p class="tags"><span>Copilot</span><span>CLI</span></p>
+        </article>
+        <article class="skill">
+          <h3><a href="https://github.com/kamalsoft/skills-expand-your-team-with-copilot" target="_blank" rel="noopener">Expanding a team with Copilot</a></h3>
+          <p>A GitHub Skills exercise on working with the Copilot cloud agent alongside a team.</p>
+          <p class="tags"><span>Copilot</span><span>Cloud agent</span></p>
+        </article>
       </div>
     </section>
 
-    <section id="about" class="block">
-      <h2>About</h2>
-      <p>I architect resilient, high-throughput enterprise platforms and build local-first AI tools designed for speed, privacy, and zero cloud dependency. As a Senior Technology Analyst and Systems Architect, my work bridges two worlds: modernizing mission-critical enterprise ecosystems and engineering open-source developer infrastructure at the edge.</p>
-      <p>In the enterprise space, my core competence is anchored in Microsoft technologies, specifically ASP.NET, .NET 8, and Azure Cloud. I specialize in enterprise architecture modernization, Domain-Driven Design (DDD), and distributed microservices. I lead API governance and gateway integrations using WSO2, and implement secure, high-volume payment processing with the Aurus payment framework. My focus is on reducing technical debt, enforcing security guardrails, and ensuring systems scale cleanly under real-world load.</p>
-      <p>Alongside my enterprise work, I am an active open-source builder focused on local-first AI, agentic workflows, and systems-level developer tooling. I believe powerful AI should run fast, privately, and directly on local or edge hardware without mandatory cloud round-trips.</p>
-    </section>
-
-    <section id="skills" class="block">
-      <h2>Skills &amp; tech stack</h2>
-      <div class="skill-grid">
-        <div>
-          <h3>Enterprise &amp; Cloud</h3>
-          <ul class="chips"><li>ASP.NET</li><li>.NET 8</li><li>C#</li><li>Microsoft Azure</li><li>Domain-Driven Design</li><li>Microservices</li><li>WSO2 API Management</li><li>Aurus Payment Framework</li></ul>
-        </div>
-        <div>
-          <h3>AI, Inference &amp; Vector Engines</h3>
-          <ul class="chips"><li>Agentic AI Systems</li><li>Recursive Language Models</li><li>RAG</li><li>Model Context Protocol (MCP)</li><li>Hugging Face Transformers</li><li>ONNX (Transformers.js)</li><li>Ollama</li><li>LiteLLM</li><li>LanceDB</li></ul>
-        </div>
-        <div>
-          <h3>Systems, Web &amp; Tooling</h3>
-          <ul class="chips"><li>Rust</li><li>C / C++</li><li>Node.js</li><li>TypeScript</li><li>React / React Native</li><li>Blazor</li><li>Python</li><li>VS Code Extensions</li><li>CLI &amp; TUI</li></ul>
-        </div>
-        <div>
-          <h3>Databases &amp; Edge Infrastructure</h3>
-          <ul class="chips"><li>SQL Server</li><li>PostgreSQL</li><li>MongoDB</li><li>Valkey</li><li>SQLite</li><li>Docker</li><li>Linux</li><li>Raspberry Pi</li><li>ESP32 / BLE</li></ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="products" class="block">
-      <h2>Products</h2>
-      <div class="cards">
-        <article class="card product">
+    <!-- Products -->
+    <section class="section" id="products" aria-labelledby="products-title">
+      <header class="section-head">
+        <h2 id="products-title">Products</h2>
+        <p class="lede-small">Two products I am building in the open, both designed to keep data on the user's side.</p>
+      </header>
+      <div class="products">
+        <article class="product">
+          <p class="product-kind">Vector database</p>
           <h3>Resonique</h3>
-          <p class="tag">Vector Intelligence Engine</p>
-          <p>A high-performance, local-first vector database engine and client/server suite, built for low-latency semantic search and private AI workloads without cloud lock-in. It combines systems-level memory efficiency with seamless .NET integration.</p>
-          <p class="muted">Multi-protocol access (HTTP, MCP, gRPC), layered architecture, hybrid data intelligence and observability.</p>
+          <p>A high-performance, local-first vector engine and client/server suite for low-latency semantic search and private AI workloads, without cloud lock-in. Core in Rust and C++, with .NET integration.</p>
+          <p class="meta">Access over HTTP, MCP and gRPC. Layered architecture with hybrid data search and built-in health monitoring.</p>
           <div class="links">
             <a class="btn primary" href="https://resoniqueai.vercel.app" target="_blank" rel="noopener">Live site</a>
             <a class="btn" href="https://github.com/kamalsoft/resonique-server" target="_blank" rel="noopener">Server repo</a>
           </div>
         </article>
-        <article class="card product">
+        <article class="product">
+          <p class="product-kind">File workspace</p>
           <h3>Cloud Compass</h3>
-          <p class="tag">All your clouds, one calm place</p>
-          <p>A local-first file organiser that brings Google Drive, OneDrive and Dropbox into one workspace. Browse, search and tidy files across accounts, with every change waiting for your OK. The AI assistant runs on your device, and file metadata stays client-side.</p>
-          <p class="muted">Demo site: the app is independent and not affiliated with Google, Microsoft or Dropbox.</p>
+          <p>One workspace for Google Drive, OneDrive and Dropbox. Browse, search and tidy files across accounts, with every change waiting for your approval. The AI assistant runs on your device, and file metadata stays client-side.</p>
+          <p class="meta">An independent project, not affiliated with Google, Microsoft or Dropbox.</p>
           <div class="links">
             <a class="btn primary" href="https://cloudcompass-five.vercel.app/welcome" target="_blank" rel="noopener">Demo site</a>
           </div>
@@ -88,30 +137,62 @@
       </div>
     </section>
 
-    <section id="projects" class="block">
-      <h2>Open-source projects</h2>
-      <p class="muted">Pulled live from my public GitHub repositories.</p>
+    <!-- Skills and stack -->
+    <section class="section" id="stack" aria-labelledby="stack-title">
+      <header class="section-head">
+        <h2 id="stack-title">Stack</h2>
+      </header>
+      <div class="stack-grid">
+        <div>
+          <h3>Enterprise and cloud</h3>
+          <ul class="chips"><li>ASP.NET</li><li>.NET 8</li><li>C#</li><li>Microsoft Azure</li><li>Domain-Driven Design</li><li>Microservices</li><li>WSO2 API Management</li><li>Aurus Payment Framework</li></ul>
+        </div>
+        <div>
+          <h3>AI and inference</h3>
+          <ul class="chips"><li>Agentic AI</li><li>Recursive Language Models</li><li>RAG</li><li>Model Context Protocol</li><li>Hugging Face Transformers</li><li>ONNX</li><li>Ollama</li><li>LiteLLM</li><li>LanceDB</li></ul>
+        </div>
+        <div>
+          <h3>Systems and web</h3>
+          <ul class="chips"><li>Rust</li><li>C and C++</li><li>Node.js</li><li>TypeScript</li><li>React and React Native</li><li>Blazor</li><li>Python</li><li>VS Code extensions</li><li>CLI and TUI</li></ul>
+        </div>
+        <div>
+          <h3>Data and edge</h3>
+          <ul class="chips"><li>SQL Server</li><li>PostgreSQL</li><li>MongoDB</li><li>Valkey</li><li>SQLite</li><li>Docker</li><li>Linux</li><li>Raspberry Pi</li><li>ESP32 and BLE</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <header class="section-head">
+        <h2 id="projects-title">Projects</h2>
+        <p class="lede-small">Public repositories on GitHub, loaded live.</p>
+      </header>
       <div class="filters">
         <label class="sr" for="q">Search projects</label>
-        <input id="q" type="search" placeholder="Search projects…" autocomplete="off">
+        <input id="q" type="search" placeholder="Search by name or description" autocomplete="off">
         <label class="sr" for="lang">Filter by language</label>
         <select id="lang"><option value="">All languages</option></select>
       </div>
-      <p id="status" class="muted" role="status"></p>
-      <div id="grid" class="cards"></div>
+      <p id="status" class="status" role="status"></p>
+      <div id="grid" class="project-grid"></div>
     </section>
 
-    <section id="contact" class="block">
-      <h2>Contact</h2>
-      <ul class="contact">
-        <li>LinkedIn: <a href="https://www.linkedin.com/in/kamalesh-k-3b55a518/" target="_blank" rel="noopener">linkedin.com/in/kamalesh-k-3b55a518</a></li>
-        <li>GitHub: <a href="https://github.com/kamalsoft" target="_blank" rel="noopener">github.com/kamalsoft</a></li>
+    <!-- Contact -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <header class="section-head">
+        <h2 id="contact-title">Contact</h2>
+      </header>
+      <p class="pull">Open to conversations about enterprise architecture, local-first AI and developer tooling.</p>
+      <ul class="contact-links">
+        <li><a href="https://www.linkedin.com/in/kamalesh-k-3b55a518/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/kamalsoft" target="_blank" rel="noopener">GitHub</a></li>
       </ul>
     </section>
   </main>
 
-  <footer>
-    <p>© Kamaleshwaran Kothandan</p>
+  <footer class="site-footer">
+    <p>Kamaleshwaran Kothandan</p>
   </footer>
 
   <script src="app.js"></script>

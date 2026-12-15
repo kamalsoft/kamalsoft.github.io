@@ -1,17 +1,24 @@
 (function () {
-  // Theme toggle: remember the choice for this browser only.
+  // Theme toggle. The choice is remembered in this browser only.
   const root = document.documentElement;
   const btn = document.getElementById("theme");
   try {
     const saved = localStorage.getItem("theme");
     if (saved) root.dataset.theme = saved;
-  } catch (e) { /* storage blocked: follow system theme */ }
+  } catch (e) { /* storage blocked: follow the system theme */ }
   btn.addEventListener("click", () => {
     const dark = root.dataset.theme === "dark" ||
       (!root.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
     root.dataset.theme = dark ? "light" : "dark";
     try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
   });
+
+  // Repos pinned to the top, with a note on why each matters.
+  const HIGHLIGHT = {
+    "repo-security-auditor": "Audits repos, skills, hooks and MCP servers for risk before you adopt them.",
+    "skills-create-applications-with-the-copilot-cli": "GitHub Skills exercise on building applications with the Copilot CLI.",
+    "skills-expand-your-team-with-copilot": "GitHub Skills exercise on working with the Copilot cloud agent as a team."
+  };
 
   // Public repos from the GitHub API. Private repos never appear here.
   const grid = document.getElementById("grid");
@@ -20,44 +27,35 @@
   const lang = document.getElementById("lang");
   let repos = [];
 
-  // Repos pinned to the top, with a note on why each matters.
-  const HIGHLIGHT = {
-    "repo-security-auditor": "Audits repos, skills, hooks and MCP servers for risk before you adopt them.",
-    "skills-create-applications-with-the-copilot-cli": "GitHub Skills exercise: building applications with the Copilot CLI.",
-    "skills-expand-your-team-with-copilot": "GitHub Skills exercise: working with the Copilot cloud agent as a team."
-  };
+  function el(tag, cls, text) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
 
   function card(r) {
-    const el = document.createElement("article");
-    el.className = "card" + (HIGHLIGHT[r.name] ? " highlight" : "");
-    if (HIGHLIGHT[r.name]) {
-      const badge = document.createElement("p");
-      badge.className = "badge";
-      badge.textContent = "Highlighted · " + HIGHLIGHT[r.name];
-      el.append(badge);
-    }
-    const h = document.createElement("h3");
-    h.textContent = r.name;
-    const p = document.createElement("p");
-    p.textContent = r.description || "No description yet.";
-    const meta = document.createElement("div");
-    meta.className = "meta";
+    const note = HIGHLIGHT[r.name];
+    const article = el("article", "card" + (note ? " highlight" : ""));
+    if (note) article.append(el("p", "badge", "Featured"));
+    article.append(el("h3", "", r.name), el("p", "", r.description || "No description yet."));
+
+    const meta = el("div", "meta");
     meta.append(
-      Object.assign(document.createElement("span"), { textContent: r.language || "—" }),
-      Object.assign(document.createElement("span"), { textContent: "★ " + r.stargazers_count })
+      el("span", "lang", r.language || "Other"),
+      el("span", "", "★ " + r.stargazers_count)
     );
-    const links = document.createElement("div");
-    links.className = "links";
-    links.append(Object.assign(document.createElement("a"), {
-      className: "btn", href: r.html_url, target: "_blank", rel: "noopener", textContent: "Repo"
+    const links = el("div", "links");
+    links.append(Object.assign(el("a", "btn", "Repository"), {
+      href: r.html_url, target: "_blank", rel: "noopener"
     }));
     if (/^https?:\/\//.test(r.homepage || "")) {
-      links.append(Object.assign(document.createElement("a"), {
-        className: "btn primary", href: r.homepage, target: "_blank", rel: "noopener", textContent: "Live"
+      links.append(Object.assign(el("a", "btn primary", "Live site"), {
+        href: r.homepage, target: "_blank", rel: "noopener"
       }));
     }
-    el.append(h, p, meta, links);
-    return el;
+    article.append(meta, links);
+    return article;
   }
 
   function render() {
@@ -67,7 +65,7 @@
       (!l || r.language === l) &&
       (!term || (r.name + " " + (r.description || "")).toLowerCase().includes(term)));
     grid.replaceChildren(...list.map(card));
-    status.textContent = list.length ? "" : "No projects match.";
+    status.textContent = list.length ? "" : "No projects match. Try another search.";
   }
 
   fetch("https://api.github.com/users/kamalsoft/repos?per_page=100&type=public&sort=updated")
@@ -78,11 +76,11 @@
         .sort((a, b) => (!!HIGHLIGHT[b.name] - !!HIGHLIGHT[a.name]) ||
           b.stargazers_count - a.stargazers_count || a.name.localeCompare(b.name));
       const langs = [...new Set(repos.map(r => r.language).filter(Boolean))].sort();
-      lang.append(...langs.map(x => Object.assign(document.createElement("option"), { value: x, textContent: x })));
+      lang.append(...langs.map(x => el("option", "", x)));
       render();
     })
     .catch(() => {
-      status.textContent = "Couldn't load projects right now (GitHub API limit or offline). " +
+      status.textContent = "Projects could not be loaded right now. " +
         "Browse them directly at github.com/kamalsoft.";
     });
 
