@@ -13,18 +13,37 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header">
+  <!-- Preloader: a dark curtain that lifts once the page is ready -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <span class="preloader-mark">KK</span>
+    <svg class="curve" viewBox="0 0 100 12" preserveAspectRatio="none" focusable="false"><path d="M0 0 H100 V8 Q50 16 0 8 Z"/></svg>
+  </div>
+
+  <header class="site-header" id="top-bar">
     <a class="wordmark" href="#top">Kamaleshwaran K.</a>
+    <nav class="inline-nav" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">AI skills</a>
+      <a href="#writing">Writing</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
     <div class="header-actions">
       <button class="theme" type="button" id="theme" aria-label="Switch colour theme" title="Switch colour theme">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       </button>
-      <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
     </div>
   </header>
 
+  <!-- Floating menu button, shown after scrolling a full screen (always on phones) -->
+  <button class="menu-fab" type="button" id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+    <span class="fab-bars" aria-hidden="true"><i></i><i></i></span>
+  </button>
+
+  <!-- Off-canvas drawer -->
   <div class="menu" id="menu" hidden>
-    <div class="menu-inner">
+    <div class="menu-panel">
       <nav aria-label="Sections">
         <ul class="menu-links">
           <li><a href="#top">Home</a></li>
@@ -53,15 +72,33 @@
 
     <!-- Hero -->
     <section class="hero" id="top">
+      <div class="hero-meta">
+        <span class="pill">Open to conversations</span>
+        <a class="scroll-cue" href="#intro">Scroll <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      </div>
       <h1>
-        <span class="line">Kamaleshwaran</span>
-        <span class="line">Kothandan<span class="dash"> —</span></span>
+        <span class="line-mask"><span class="line-inner">Kamaleshwaran</span></span>
+        <span class="line-mask"><span class="line-inner">Kothandan</span></span>
       </h1>
-      <p class="role">Systems Architect and Open-Source AI Engineer.</p>
-      <p class="intro">I build local-first AI software, developer tooling, and privacy-focused edge systems that run without cloud dependencies.</p>
-      <div class="actions">
-        <a class="btn primary" href="#work">See the work</a>
-        <a class="btn" href="#contact">Get in touch</a>
+      <div class="marquee" aria-hidden="true">
+        <div class="track">
+          <span>Systems architect</span><span>Open-source AI</span><span>Local-first software</span><span>Edge systems</span>
+          <span>Systems architect</span><span>Open-source AI</span><span>Local-first software</span><span>Edge systems</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Intro: asymmetric editorial layout -->
+    <section class="intro" id="intro" aria-label="Introduction">
+      <p class="statement">
+        <span class="line-mask"><span class="line-inner">I architect resilient, high-throughput</span></span>
+        <span class="line-mask"><span class="line-inner">enterprise platforms and build</span></span>
+        <span class="line-mask"><span class="line-inner">local-first AI tools.</span></span>
+      </p>
+      <div class="intro-side">
+        <p class="role">Systems Architect and Open-Source AI Engineer.</p>
+        <p>I build local-first AI software, developer tooling, and privacy-focused edge systems that run without cloud dependencies.</p>
+        <a class="magnet" href="#work"><span>See the work</span></a>
       </div>
     </section>
 
@@ -98,27 +135,25 @@
         <h2 id="work-title">Recent work</h2>
         <p class="lede-small">Two products I am building in the open, both designed to keep data on the user's side.</p>
       </header>
-      <ul class="rows">
-        <li class="row-item">
-          <div class="row-main">
-            <p class="kind">Vector database</p>
+      <ul class="index-list">
+        <li class="index-item">
+          <div class="index-title">
             <h3>Resonique</h3>
             <p>A high-performance, local-first vector engine and client/server suite for low-latency semantic search and private AI workloads. Core in Rust and C++, with .NET integration.</p>
-            <p class="meta">HTTP, MCP and gRPC access, layered architecture, hybrid data search and built-in health monitoring.</p>
           </div>
-          <div class="row-links">
+          <div class="index-meta"><span>Vector database</span><span>HTTP, MCP and gRPC</span></div>
+          <div class="index-actions">
             <a class="btn primary" href="https://resoniqueai.vercel.app" target="_blank" rel="noopener">Live site</a>
             <a class="btn" href="https://github.com/kamalsoft/resonique-server" target="_blank" rel="noopener">Server repo</a>
           </div>
         </li>
-        <li class="row-item">
-          <div class="row-main">
-            <p class="kind">File workspace</p>
+        <li class="index-item">
+          <div class="index-title">
             <h3>Cloud Compass</h3>
             <p>One workspace for Google Drive, OneDrive and Dropbox. Browse, search and tidy files across accounts, with every change waiting for your approval. The AI assistant runs on your device.</p>
-            <p class="meta">An independent project, not affiliated with Google, Microsoft or Dropbox.</p>
           </div>
-          <div class="row-links">
+          <div class="index-meta"><span>File workspace</span><span>Independent project</span></div>
+          <div class="index-actions">
             <a class="btn primary" href="https://cloudcompass-five.vercel.app/welcome" target="_blank" rel="noopener">Demo site</a>
           </div>
         </li>
@@ -138,7 +173,7 @@
         <select id="lang"><option value="">All languages</option></select>
       </div>
       <p id="status" class="status" role="status"></p>
-      <div id="grid" class="rows"></div>
+      <ul id="grid" class="index-list"></ul>
     </section>
 
     <!-- AI skills -->
@@ -147,34 +182,34 @@
         <h2 id="skills-title">AI skills</h2>
         <p class="lede-small">Agent skills I have written or used, for coding agents that follow the Agent Skills format.</p>
       </header>
-      <ul class="rows">
-        <li class="row-item">
-          <div class="row-main">
+      <ul class="index-list">
+        <li class="index-item">
+          <div class="index-title">
             <h3><a href="https://github.com/kamalsoft/repo-security-auditor" target="_blank" rel="noopener">repo-security-auditor</a></h3>
             <p>Reads a repository or third-party skill without running it, then returns a verdict before you adopt it: reject, review before use, use with controls, or use. It also checks skills, hooks and MCP servers.</p>
-            <p class="tags"><span>Security</span><span>Python</span><span>Audit</span></p>
           </div>
+          <div class="index-meta"><span>Security</span><span>Python</span></div>
         </li>
-        <li class="row-item">
-          <div class="row-main">
+        <li class="index-item">
+          <div class="index-title">
             <h3><a href="https://github.com/kamalsoft/pc-skill" target="_blank" rel="noopener">pc-skill</a></h3>
             <p>Documentation-first project planning. Turns an idea into architecture documents and a single build brief that a coding agent can carry out in one run.</p>
-            <p class="tags"><span>Planning</span><span>Architecture</span><span>PowerShell</span></p>
           </div>
+          <div class="index-meta"><span>Planning</span><span>PowerShell</span></div>
         </li>
-        <li class="row-item">
-          <div class="row-main">
+        <li class="index-item">
+          <div class="index-title">
             <h3><a href="https://github.com/kamalsoft/skills-create-applications-with-the-copilot-cli" target="_blank" rel="noopener">Creating applications with the Copilot CLI</a></h3>
             <p>A GitHub Skills exercise on building applications from the terminal with Copilot CLI.</p>
-            <p class="tags"><span>Copilot</span><span>CLI</span></p>
           </div>
+          <div class="index-meta"><span>Copilot</span><span>CLI</span></div>
         </li>
-        <li class="row-item">
-          <div class="row-main">
+        <li class="index-item">
+          <div class="index-title">
             <h3><a href="https://github.com/kamalsoft/skills-expand-your-team-with-copilot" target="_blank" rel="noopener">Expanding a team with Copilot</a></h3>
             <p>A GitHub Skills exercise on working with the Copilot cloud agent alongside a team.</p>
-            <p class="tags"><span>Copilot</span><span>Cloud agent</span></p>
           </div>
+          <div class="index-meta"><span>Copilot</span><span>Cloud agent</span></div>
         </li>
       </ul>
     </section>
@@ -186,7 +221,7 @@
         <p class="lede-small">Articles on dev.to, loaded live. <a href="https://dev.to/kamalsoft" target="_blank" rel="noopener">All posts on dev.to</a></p>
       </header>
       <p id="articles-status" class="status" role="status"></p>
-      <ul id="articles" class="rows"></ul>
+      <ul id="articles" class="index-list"></ul>
     </section>
 
     <!-- Stack -->
@@ -226,13 +261,22 @@
     </section>
   </main>
 
+  <!-- Footer: dark, with a rule and a magnetic action -->
   <footer class="site-footer">
-    <p>© Kamaleshwaran Kothandan</p>
+    <div class="footer-inner">
+      <p class="footer-name">Kamaleshwaran Kothandan</p>
+      <div class="footer-rule">
+        <a class="magnet magnet-sm" href="#top"><span>Top</span></a>
+      </div>
+      <ul class="footer-pills">
+        <li><a href="https://www.linkedin.com/in/kamalesh-k-3b55a518/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/kamalsoft" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://dev.to/kamalsoft" target="_blank" rel="noopener">dev.to</a></li>
+        <li><a href="https://www.youtube.com/@openSourceGenie" target="_blank" rel="noopener">YouTube</a></li>
+      </ul>
+      <p class="copy">© Kamaleshwaran Kothandan</p>
+    </div>
   </footer>
-
-  <a class="to-top" href="#top" aria-label="Back to top" title="Back to top">
-    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-  </a>
 
   <script src="app.js"></script>
 </body>
