@@ -20,7 +20,8 @@
   const HIGHLIGHT = {
     "repo-security-auditor": "Audits repos, skills, hooks and MCP servers for risk before you adopt them.",
     "skills-create-applications-with-the-copilot-cli": "GitHub Skills exercise on building applications with the Copilot CLI.",
-    "skills-expand-your-team-with-copilot": "GitHub Skills exercise on working with the Copilot cloud agent as a team."
+    "skills-expand-your-team-with-copilot": "GitHub Skills exercise on working with the Copilot cloud agent as a team.",
+    "buddy": "Hands-free voice assistant for the Fitbit Versa 4, built on an Alexa skill, a FastAPI bridge and Gemini."
   };
 
   // Public repos from the GitHub API. Private repos never appear here.
