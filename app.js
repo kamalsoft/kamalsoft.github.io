@@ -87,8 +87,7 @@
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
 
-  // Scroll: show the floating menu button past the first screen, parallax the footer, and drive the marquee.
-  const track = document.querySelector(".track");
+  // Scroll: show the floating menu button past the first screen, and parallax the footer.
   const footerInner = document.querySelector(".footer-inner");
   let lastY = scrollY;
   let velocity = 0;
@@ -109,19 +108,6 @@
   }
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
   frame();
-
-  // Marquee: scrolling speeds it up, and scrolling up runs it backwards.
-  if (track && !reduceMotion) {
-    const tick = () => {
-      const target = Math.max(-3, Math.min(3, velocity * 0.12));
-      boost += (target - boost) * 0.08;
-      velocity *= 0.85;
-      const anim = track.getAnimations()[0];
-      if (anim) anim.playbackRate = Math.abs(1 + boost) < 0.05 ? 0.05 : 1 + boost;
-      requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  }
 
   // Magnetic buttons: pull toward the pointer, then spring back on leave.
   if (finePointer && !reduceMotion) {
