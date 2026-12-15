@@ -24,19 +24,6 @@
     try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
   }));
 
-  // Preloader: shown once per visit, then lifted when the page is ready.
-  const preloader = document.getElementById("preloader");
-  let seen = false;
-  try { seen = sessionStorage.getItem("intro-seen") === "1"; } catch (e) {}
-  const lift = () => {
-    preloader.classList.add("done");
-    setTimeout(() => preloader.classList.add("gone"), 1200);
-    try { sessionStorage.setItem("intro-seen", "1"); } catch (e) {}
-  };
-  if (seen || reduceMotion) preloader.classList.add("gone");
-  else if (document.readyState === "complete") setTimeout(lift, 500);
-  else window.addEventListener("load", () => setTimeout(lift, 500));
-
   // Masked line reveal: the intro statement rises into place as it scrolls in.
   const io = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
     entries.forEach(entry => {
