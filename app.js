@@ -168,8 +168,12 @@
   more.addEventListener("click", () => { shown += PAGE; render(false); });
 
   status.textContent = "Loading projects…";
-  fetch("https://api.github.com/users/kamalsoft/repos?per_page=100&type=public&sort=updated")
+  // Saved list first (refreshed daily by a workflow), then the live API if the file is missing.
+  const liveRepos = () => fetch("https://api.github.com/users/kamalsoft/repos?per_page=100&type=public&sort=updated")
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  fetch("projects.json")
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .catch(liveRepos)
     .then(data => {
       repos = data
         .filter(r => !r.private && !HIDDEN.has(r.name))

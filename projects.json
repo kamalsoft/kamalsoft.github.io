@@ -1,0 +1,434 @@
+[
+  {
+    "name": "kamalsoft.github.io",
+    "description": "",
+    "language": "CSS",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/kamalsoft.github.io",
+    "homepage": ""
+  },
+  {
+    "name": "repo-security-auditor",
+    "description": "Security auditor for repositories and third-party code. Reads the code without running it, finds vulnerabilities, data exfiltration, risky dependencies and agent misconfiguration, then gives a decision (REJECT, REVIEW BEFORE USE, USE WITH CONTROLS, USE) and a verdict, with evidence, before you adopt it. Checks skills, hooks and MCP servers as well.",
+    "language": "Python",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/repo-security-auditor",
+    "homepage": ""
+  },
+  {
+    "name": "buddy",
+    "description": "Buddy is a hands-free voice assistant for the Fitbit Versa 4. An Alexa custom skill sends requests to a FastAPI bridge, which calls the OpenJarvis SDK and Google Gemini 3.5 Flash-Lite. Runs on a Mac behind cloudflared or on an InstaBox VM as a systemd service. Includes voice commands, timeout guards, setup docs and an MIT license. Personal project.",
+    "language": "Python",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/buddy",
+    "homepage": ""
+  },
+  {
+    "name": "TamilLearning",
+    "description": "",
+    "language": "TypeScript",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/TamilLearning",
+    "homepage": ""
+  },
+  {
+    "name": "pc-skill",
+    "description": "",
+    "language": "PowerShell",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/pc-skill",
+    "homepage": ""
+  },
+  {
+    "name": "certrun",
+    "description": "",
+    "language": "TypeScript",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/certrun",
+    "homepage": "https://kamalsoft.github.io/certrun/"
+  },
+  {
+    "name": "m3u-editor",
+    "description": "A  python  GUI tool for loading, editing, validating, and saving M3U playlists with built‑in URL testing and channel management.",
+    "language": "Python",
+    "stargazers_count": 20,
+    "html_url": "https://github.com/kamalsoft/m3u-editor",
+    "homepage": ""
+  },
+  {
+    "name": "android-Tvs-launcher",
+    "description": "",
+    "language": "Shell",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/android-Tvs-launcher",
+    "homepage": ""
+  },
+  {
+    "name": "holidaydeals",
+    "description": "",
+    "language": "TypeScript",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/holidaydeals",
+    "homepage": ""
+  },
+  {
+    "name": "mathCrossWord",
+    "description": "",
+    "language": "Python",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/mathCrossWord",
+    "homepage": ""
+  },
+  {
+    "name": "pi-carplay-headunit",
+    "description": "",
+    "language": "C++",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/pi-carplay-headunit",
+    "homepage": ""
+  },
+  {
+    "name": "knotbusters",
+    "description": "",
+    "language": "JavaScript",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/knotbusters",
+    "homepage": "https://knotbusters.vercel.app"
+  },
+  {
+    "name": "KTamilCalendar",
+    "description": "KTamilCalendar is a sleek Tamil Calendar & Panchangam app designed for Google TV and Android TV. Featuring a cinematic dark UI inspired by tvOS, it offers daily auspicious timings (Nalla Neram, Rahu Kalam), festival dates, Rasi Palan, and smooth D-pad navigation.",
+    "language": "Kotlin",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/KTamilCalendar",
+    "homepage": ""
+  },
+  {
+    "name": "sudoku",
+    "description": "A calm, colourful Sudoku for kids and families, built with Expo and React Native: eight levels, daily puzzles, named challenges, stars and badges, in English, Spanish and French. Runs in the browser and on phones.",
+    "language": "TypeScript",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/sudoku",
+    "homepage": "https://kamalsoft.github.io/sudoku/"
+  },
+  {
+    "name": "sqlLens",
+    "description": "Your Autonomous Database Engineer: diagnose slow queries, get exact fix plans, and leverage an AI SQL copilot for modern database workflows.",
+    "language": "HTML",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/sqlLens",
+    "homepage": "https://sql-lens.vercel.app"
+  },
+  {
+    "name": "macXplorer",
+    "description": "macXplorer is a modern macOS file management application designed to simplify file and folder navigation. Enjoy an intuitive interface, efficient file organization, and a clean user experience built to enhance productivity on your Mac.",
+    "language": "Python",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/macXplorer",
+    "homepage": ""
+  },
+  {
+    "name": "transformer-embedding",
+    "description": "A 100% local, high-performance CLI tool (ask-doc) for hybrid document search. Blends local Transformers.js (ONNX) dense embeddings with an array-classified, dynamic BM25 sparse index wrapper. Powered entirely by a customizable, schema-driven config.json ecosystem.",
+    "language": "TypeScript",
+    "stargazers_count": 1,
+    "html_url": "https://github.com/kamalsoft/transformer-embedding",
+    "homepage": ""
+  },
+  {
+    "name": "resonique-server",
+    "description": "",
+    "language": "Rust",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/resonique-server",
+    "homepage": ""
+  },
+  {
+    "name": "skills-expand-your-team-with-copilot",
+    "description": "Exercise: Expand your team with GitHub Copilot cloud agent",
+    "language": "JavaScript",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/skills-expand-your-team-with-copilot",
+    "homepage": ""
+  },
+  {
+    "name": "SourceLens-MCP",
+    "description": "",
+    "language": null,
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/SourceLens-MCP",
+    "homepage": ""
+  },
+  {
+    "name": "thiruppugazh",
+    "description": "",
+    "language": "TypeScript",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/thiruppugazh",
+    "homepage": "https://thiruppugazh.vercel.app"
+  },
+  {
+    "name": "ai-dashcam",
+    "description": "An open-source, thread-safe edge AI computer vision platform built for the Raspberry Pi 5. Features asynchronous video capture, lightweight real-time traffic object filtering via YOLOv8, and low-latency widescreen MJPEG live streaming via FastAPI.",
+    "language": "Python",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/ai-dashcam",
+    "homepage": ""
+  },
+  {
+    "name": "askDocsApi",
+    "description": "askDocsApi is a lightweight, developer-focused API designed to turn static documentation into interactive, conversational knowledge bases. Easily ingest PDFs, Markdown, and text files, slice them into vector embeddings, and query them using modern LLMs.",
+    "language": "TypeScript",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/askDocsApi",
+    "homepage": ""
+  },
+  {
+    "name": "askDocUI",
+    "description": "Smart document intelligence UI built for fast, local LLM querying, schema-driven protocols, and seamless file analysis.",
+    "language": "TypeScript",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/askDocUI",
+    "homepage": "https://ask-docs-ui.vercel.app"
+  },
+  {
+    "name": "askDocCli",
+    "description": "Transform Markdown docs into a fast, private, offline‑first knowledge assistant.",
+    "language": "JavaScript",
+    "stargazers_count": 1,
+    "html_url": "https://github.com/kamalsoft/askDocCli",
+    "homepage": "https://ask-docs-nine.vercel.app"
+  },
+  {
+    "name": "kamalsoft",
+    "description": "",
+    "language": null,
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/kamalsoft",
+    "homepage": ""
+  },
+  {
+    "name": "Raspberry-Pi-Cheat-Sheet",
+    "description": "",
+    "language": null,
+    "stargazers_count": 2,
+    "html_url": "https://github.com/kamalsoft/Raspberry-Pi-Cheat-Sheet",
+    "homepage": ""
+  },
+  {
+    "name": "register",
+    "description": "Grab your own sweet-looking '.is-a.dev' subdomain.",
+    "language": "JavaScript",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/register",
+    "homepage": "https://docs.is-a.dev"
+  },
+  {
+    "name": "skills-create-applications-with-the-copilot-cli",
+    "description": "Exercise: Create Applications with the Copilot CLI",
+    "language": null,
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/skills-create-applications-with-the-copilot-cli",
+    "homepage": ""
+  },
+  {
+    "name": "gitTracker",
+    "description": "",
+    "language": "HTML",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/gitTracker",
+    "homepage": ""
+  },
+  {
+    "name": "OllamaModelDocs",
+    "description": "Production-ready Modelfiles for three custom Qwen3-Coder personas: a strict code-only engine, a verbose explainer, and a RAG-enhanced codebase reader — all tuned for maximum speed and visible in VS Code Copilot's model selector.",
+    "language": null,
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/OllamaModelDocs",
+    "homepage": ""
+  },
+  {
+    "name": "augumentReality",
+    "description": "",
+    "language": "TypeScript",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/augumentReality",
+    "homepage": "https://augument-reality.vercel.app"
+  },
+  {
+    "name": "macOS-cheat-sheet",
+    "description": "A quick, developer‑friendly cheat sheet for essential macOS shortcuts, commands, and productivity tips.",
+    "language": "HTML",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/macOS-cheat-sheet",
+    "homepage": ""
+  },
+  {
+    "name": "WPAS",
+    "description": "",
+    "language": "PowerShell",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/WPAS",
+    "homepage": ""
+  },
+  {
+    "name": "fleetapp",
+    "description": "",
+    "language": null,
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/fleetapp",
+    "homepage": ""
+  },
+  {
+    "name": "skyline",
+    "description": "",
+    "language": "JavaScript",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/skyline",
+    "homepage": "https://skyline-khaki.vercel.app"
+  },
+  {
+    "name": "SpeakSphere",
+    "description": "",
+    "language": null,
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/SpeakSphere",
+    "homepage": ""
+  },
+  {
+    "name": "NeuroDesk",
+    "description": "",
+    "language": null,
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/NeuroDesk",
+    "homepage": ""
+  },
+  {
+    "name": "DataScrapper",
+    "description": "",
+    "language": "JavaScript",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/DataScrapper",
+    "homepage": "https://data-scrapper-theta.vercel.app"
+  },
+  {
+    "name": "weather-terminal",
+    "description": "",
+    "language": "HTML",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/weather-terminal",
+    "homepage": "https://weather-terminal-nine.vercel.app"
+  },
+  {
+    "name": "node-api-fetcher",
+    "description": "",
+    "language": "JavaScript",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/node-api-fetcher",
+    "homepage": "https://vehicleoils.vercel.app"
+  },
+  {
+    "name": "photobook-app",
+    "description": "A modern, full-stack photobook application to organize, search, view, annotate, and collage images from your computer, Google Photos, and web URLs. Built with Node.js (Express), React (Material-UI), and industry best practices.",
+    "language": "JavaScript",
+    "stargazers_count": 1,
+    "html_url": "https://github.com/kamalsoft/photobook-app",
+    "homepage": "https://photobook-app.vercel.app"
+  },
+  {
+    "name": "DietPlanner",
+    "description": "",
+    "language": "HTML",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/DietPlanner",
+    "homepage": "https://diet-planner-lac.vercel.app"
+  },
+  {
+    "name": "stock-tracker",
+    "description": "A comprehensive web application for tracking stocks, managing investment portfolios, and analyzing market data.",
+    "language": "Python",
+    "stargazers_count": 2,
+    "html_url": "https://github.com/kamalsoft/stock-tracker",
+    "homepage": ""
+  },
+  {
+    "name": "VoxAruvi",
+    "description": "",
+    "language": "JavaScript",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/VoxAruvi",
+    "homepage": ""
+  },
+  {
+    "name": "TTS",
+    "description": "",
+    "language": "Python",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/TTS",
+    "homepage": ""
+  },
+  {
+    "name": "pyTools",
+    "description": "",
+    "language": null,
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/pyTools",
+    "homepage": ""
+  },
+  {
+    "name": "AICRA",
+    "description": "The Ultimate Code Review Companion",
+    "language": null,
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/AICRA",
+    "homepage": ""
+  },
+  {
+    "name": "Alerta",
+    "description": "Your Trusted Notification Partner",
+    "language": "JavaScript",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/Alerta",
+    "homepage": ""
+  },
+  {
+    "name": "book-view-app",
+    "description": "",
+    "language": "JavaScript",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/book-view-app",
+    "homepage": ""
+  },
+  {
+    "name": "Ubuntu-Cheat-Sheet-",
+    "description": "Ubuntu commands ",
+    "language": null,
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/Ubuntu-Cheat-Sheet-",
+    "homepage": ""
+  },
+  {
+    "name": "language-translator-app",
+    "description": "",
+    "language": "JavaScript",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/language-translator-app",
+    "homepage": ""
+  },
+  {
+    "name": "tools",
+    "description": "Classification of tools and documentations",
+    "language": null,
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/tools",
+    "homepage": ""
+  },
+  {
+    "name": "UMLGeneration",
+    "description": "",
+    "language": null,
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/UMLGeneration",
+    "homepage": ""
+  }
+]

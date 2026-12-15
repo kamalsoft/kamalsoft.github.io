@@ -376,3 +376,13 @@ input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1p
   .about { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 72px; }
   .about-photo { max-width: 260px; position: sticky; top: 120px; }
 }
+
+/* Showcase sections: one treatment for Recent work, Open-source projects, AI skills and Writing */
+.section.showcase { max-width: none; padding: clamp(80px, 10vw, 120px) max(var(--gutter), calc((100% - var(--wrap)) / 2 + var(--gutter))); }
+.section.showcase.alt { background: var(--surface); }
+.section-kicker { margin: 0 0 14px; color: var(--accent); font-size: var(--t-md); font-weight: 700; }
+.showcase .section-head { grid-template-columns: 1fr; margin-bottom: 48px; }
+.showcase .section-head .lede-small { justify-self: start; }
+.showcase .section-head h2 { font-size: clamp(2.25rem, 4vw, 3rem); }
+#work .index-item { padding-block: clamp(32px, 4vw, 56px); }
+#work .index-title h3, #writing .index-item:first-child .index-title h3 { font-size: clamp(2rem, 3.4vw, 2.75rem); }
