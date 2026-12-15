@@ -11,6 +11,20 @@
     try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
   });
 
+  // Full-screen menu. Escape or any link closes it.
+  const menu = document.getElementById("menu");
+  const menuBtn = document.getElementById("menu-btn");
+  function setMenu(open) {
+    menu.hidden = !open;
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.textContent = open ? "Close" : "Menu";
+    if (open) menu.querySelector("a").focus();
+    else menuBtn.focus();
+  }
+  menuBtn.addEventListener("click", () => setMenu(menu.hidden));
+  menu.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !menu.hidden) setMenu(false); });
+
   // Local time in the footer.
   const clock = document.getElementById("clock");
   const tick = () => {
