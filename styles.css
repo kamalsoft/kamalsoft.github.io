@@ -350,21 +350,3 @@ input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1p
 
 /* The contact block sits right above the footer, so it needs less bottom space */
 .section.contact { padding-bottom: 48px; }
-
-/* Social links that stay on screen: a horizontal bar, bottom left */
-.float-social {
-  position: fixed; left: 24px; bottom: 24px; z-index: 30;
-  background: var(--surface); border: 1px solid var(--rule); border-radius: 999px; padding: 6px;
-  box-shadow: 0 1px 0 var(--rule);
-}
-.float-social ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; }
-.float-social a {
-  display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px;
-  color: var(--ink); text-decoration: none; font-size: var(--t-sm); white-space: nowrap;
-}
-.float-social a:hover { background: var(--accent); color: var(--on-accent); }
-@media (max-width: 719px) {
-  .float-social { left: 12px; bottom: 12px; right: 84px; }
-  .float-social ul { overflow-x: auto; }
-  .float-social a { padding: 0 10px; font-size: 13px; }
-}
