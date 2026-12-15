@@ -126,9 +126,6 @@
   };
   const PAGE = 10;
 
-  // Live figures: shown as "—" until the data arrives.
-  const setStat = (id, value) => { const n = document.getElementById(id); if (n) n.textContent = String(value); };
-
   // Projects: public repos from the GitHub API. Private repos never appear here.
   const grid = document.getElementById("grid");
   const status = document.getElementById("status");
@@ -180,7 +177,6 @@
           b.stargazers_count - a.stargazers_count || a.name.localeCompare(b.name));
       const langs = [...new Set(repos.map(r => r.language).filter(Boolean))].sort();
       lang.append(...langs.map(x => el("option", "", x)));
-      setStat("stat-languages", langs.length);
       render(true);
     })
     .catch(() => {
@@ -199,7 +195,6 @@
     .then(list => {
       const seenTitles = new Set();
       const unique = list.filter(a => !seenTitles.has(a.title) && seenTitles.add(a.title));
-      setStat("stat-articles", unique.length);
       if (!unique.length) { astatus.textContent = "No articles yet."; return; }
       astatus.textContent = "";
       articles.replaceChildren(...unique.map(a => {

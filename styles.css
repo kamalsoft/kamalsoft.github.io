@@ -358,16 +358,6 @@ input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1p
 .inline-nav a[aria-current="true"] { color: var(--ink); }
 .inline-nav a[aria-current="true"]::before { transform: scale(1); }
 
-/* Live figures */
-.stats {
-  margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px;
-  max-width: var(--wrap); padding: 32px max(var(--gutter), calc((100% - var(--wrap)) / 2 + var(--gutter)));
-  border-bottom: 1px solid var(--rule);
-}
-.stats div { display: grid; gap: 4px; }
-.stats dt { font-size: var(--t-sm); color: var(--muted); }
-.stats dd { margin: 0; font-family: var(--display); font-size: var(--t-xl); font-weight: 700; }
-
 /* Typewriter caret */
 .caret { display: inline-block; width: 0.5em; height: 1em; margin-left: 4px; vertical-align: -0.12em; background: currentColor; animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
