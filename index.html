@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kamaleshwaran Kothandan — Systems Architect & Open-Source AI Engineer</title>
+  <meta name="description" content="Systems architect and open-source AI engineer building local-first AI software, developer tooling and privacy-focused edge systems.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <a class="brand" href="#top">Kamaleshwaran K.</a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#products">Products</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="theme" type="button" id="theme" aria-label="Toggle colour theme">☾</button>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <p class="eyebrow">Systems Architect &amp; Open-Source AI Engineer</p>
+      <h1>Kamaleshwaran Kothandan</h1>
+      <p class="lead">I build local-first AI software, developer tooling, and privacy-focused edge systems that run without cloud dependencies.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">View projects</a>
+        <a class="btn" href="https://github.com/kamalsoft" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="#contact">Contact</a>
+      </div>
+    </section>
+
+    <section id="about" class="block">
+      <h2>About</h2>
+      <p>I architect resilient, high-throughput enterprise platforms and build local-first AI tools designed for speed, privacy, and zero cloud dependency. As a Senior Technology Analyst and Systems Architect, my work bridges two worlds: modernizing mission-critical enterprise ecosystems and engineering open-source developer infrastructure at the edge.</p>
+      <p>In the enterprise space, my core competence is anchored in Microsoft technologies, specifically ASP.NET, .NET 8, and Azure Cloud. I specialize in enterprise architecture modernization, Domain-Driven Design (DDD), and distributed microservices. I lead API governance and gateway integrations using WSO2, and implement secure, high-volume payment processing with the Aurus payment framework. My focus is on reducing technical debt, enforcing security guardrails, and ensuring systems scale cleanly under real-world load.</p>
+      <p>Alongside my enterprise work, I am an active open-source builder focused on local-first AI, agentic workflows, and systems-level developer tooling. I believe powerful AI should run fast, privately, and directly on local or edge hardware without mandatory cloud round-trips.</p>
+    </section>
+
+    <section id="skills" class="block">
+      <h2>Skills &amp; tech stack</h2>
+      <div class="skill-grid">
+        <div>
+          <h3>Enterprise &amp; Cloud</h3>
+          <ul class="chips"><li>ASP.NET</li><li>.NET 8</li><li>C#</li><li>Microsoft Azure</li><li>Domain-Driven Design</li><li>Microservices</li><li>WSO2 API Management</li><li>Aurus Payment Framework</li></ul>
+        </div>
+        <div>
+          <h3>AI, Inference &amp; Vector Engines</h3>
+          <ul class="chips"><li>Agentic AI Systems</li><li>Recursive Language Models</li><li>RAG</li><li>Model Context Protocol (MCP)</li><li>Hugging Face Transformers</li><li>ONNX (Transformers.js)</li><li>Ollama</li><li>LiteLLM</li><li>LanceDB</li></ul>
+        </div>
+        <div>
+          <h3>Systems, Web &amp; Tooling</h3>
+          <ul class="chips"><li>Rust</li><li>C / C++</li><li>Node.js</li><li>TypeScript</li><li>React / React Native</li><li>Blazor</li><li>Python</li><li>VS Code Extensions</li><li>CLI &amp; TUI</li></ul>
+        </div>
+        <div>
+          <h3>Databases &amp; Edge Infrastructure</h3>
+          <ul class="chips"><li>SQL Server</li><li>PostgreSQL</li><li>MongoDB</li><li>Valkey</li><li>SQLite</li><li>Docker</li><li>Linux</li><li>Raspberry Pi</li><li>ESP32 / BLE</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="products" class="block">
+      <h2>Products</h2>
+      <div class="cards">
+        <article class="card product">
+          <h3>Resonique</h3>
+          <p class="tag">Vector Intelligence Engine</p>
+          <p>A high-performance, local-first vector database engine and client/server suite, built for low-latency semantic search and private AI workloads without cloud lock-in. It combines systems-level memory efficiency with seamless .NET integration.</p>
+          <p class="muted">Multi-protocol access (HTTP, MCP, gRPC), layered architecture, hybrid data intelligence and observability.</p>
+          <div class="links">
+            <a class="btn primary" href="https://resoniqueai.vercel.app" target="_blank" rel="noopener">Live site</a>
+            <a class="btn" href="https://github.com/kamalsoft/resonique-server" target="_blank" rel="noopener">Server repo</a>
+          </div>
+        </article>
+        <article class="card product">
+          <h3>Cloud Compass</h3>
+          <p class="tag">All your clouds, one calm place</p>
+          <p>A local-first file organiser that brings Google Drive, OneDrive and Dropbox into one workspace. Browse, search and tidy files across accounts, with every change waiting for your OK. The AI assistant runs on your device, and file metadata stays client-side.</p>
+          <p class="muted">Demo site: the app is independent and not affiliated with Google, Microsoft or Dropbox.</p>
+          <div class="links">
+            <a class="btn primary" href="https://cloudcompass-five.vercel.app/welcome" target="_blank" rel="noopener">Demo site</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="block">
+      <h2>Open-source projects</h2>
+      <p class="muted">Pulled live from my public GitHub repositories.</p>
+      <div class="filters">
+        <label class="sr" for="q">Search projects</label>
+        <input id="q" type="search" placeholder="Search projects…" autocomplete="off">
+        <label class="sr" for="lang">Filter by language</label>
+        <select id="lang"><option value="">All languages</option></select>
+      </div>
+      <p id="status" class="muted" role="status"></p>
+      <div id="grid" class="cards"></div>
+    </section>
+
+    <section id="contact" class="block">
+      <h2>Contact</h2>
+      <ul class="contact">
+        <li>Email: <span>[EMAIL]</span></li>
+        <li>LinkedIn: <span>[LINKEDIN]</span></li>
+        <li>GitHub: <a href="https://github.com/kamalsoft" target="_blank" rel="noopener">github.com/kamalsoft</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>© Kamaleshwaran Kothandan</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
