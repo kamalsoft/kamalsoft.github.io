@@ -25,14 +25,6 @@
   menu.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !menu.hidden) setMenu(false); });
 
-  // Local time in the footer.
-  const clock = document.getElementById("clock");
-  const tick = () => {
-    clock.textContent = new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit" }).format(new Date());
-  };
-  tick();
-  setInterval(tick, 30000);
-
   function el(tag, cls, text) {
     const n = document.createElement(tag);
     if (cls) n.className = cls;
