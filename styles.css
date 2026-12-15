@@ -100,6 +100,14 @@ p { margin: 0 0 1em; max-width: 68ch; }
 }
 .theme:hover { border-color: var(--graphite); }
 
+.to-top {
+  position: fixed; right: 16px; bottom: 16px; z-index: 5;
+  display: grid; place-items: center; width: 44px; height: 44px;
+  border: 1px solid var(--rule); border-radius: var(--radius);
+  background: var(--surface); color: var(--ink);
+}
+.to-top:hover { border-color: var(--graphite); }
+
 /* Layout */
 main, .site-footer { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
 .section { padding: 72px 0; border-top: 1px solid var(--rule); }
