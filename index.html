@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="progress" aria-hidden="true"></div>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -80,7 +81,7 @@
         <span class="pill">Open to conversations</span>
       </div>
       <h1>Kamaleshwaran Kothandan</h1>
-      <p class="role">Systems Architect and Open-Source AI Engineer</p>
+      <p class="role" id="role"><span id="role-text">Systems Architect and Open-Source AI Engineer</span><span class="caret" aria-hidden="true"></span></p>
       <p class="hero-lede">I build local-first AI software, developer tooling and privacy-focused edge systems that run without cloud dependencies.</p>
       <div class="actions">
         <a class="btn primary" href="#work">See the work</a>
@@ -93,6 +94,13 @@
       </ul>
       <a class="scroll-cue" href="#intro">Scroll <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
     </section>
+
+    <!-- Live figures from GitHub and dev.to -->
+    <dl class="stats" aria-label="Figures">
+      <div><dt>Public projects</dt><dd id="stat-projects">—</dd></div>
+      <div><dt>Languages used</dt><dd id="stat-languages">—</dd></div>
+      <div><dt>Articles on dev.to</dt><dd id="stat-articles">—</dd></div>
+    </dl>
 
     <!-- Intro: asymmetric editorial layout -->
     <section class="intro" id="intro" aria-label="Introduction">

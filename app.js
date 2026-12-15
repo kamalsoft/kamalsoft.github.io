@@ -126,6 +126,9 @@
   };
   const PAGE = 10;
 
+  // Live figures: shown as "—" until the data arrives.
+  const setStat = (id, value) => { const n = document.getElementById(id); if (n) n.textContent = String(value); };
+
   // Projects: public repos from the GitHub API. Private repos never appear here.
   const grid = document.getElementById("grid");
   const status = document.getElementById("status");
@@ -177,6 +180,8 @@
           b.stargazers_count - a.stargazers_count || a.name.localeCompare(b.name));
       const langs = [...new Set(repos.map(r => r.language).filter(Boolean))].sort();
       lang.append(...langs.map(x => el("option", "", x)));
+      setStat("stat-projects", repos.length);
+      setStat("stat-languages", langs.length);
       render(true);
     })
     .catch(() => {
@@ -195,6 +200,7 @@
     .then(list => {
       const seenTitles = new Set();
       const unique = list.filter(a => !seenTitles.has(a.title) && seenTitles.add(a.title));
+      setStat("stat-articles", unique.length);
       if (!unique.length) { astatus.textContent = "No articles yet."; return; }
       astatus.textContent = "";
       articles.replaceChildren(...unique.map(a => {
@@ -212,4 +218,50 @@
     .catch(() => {
       astatus.textContent = "Articles could not be loaded right now. Read them directly at dev.to/kamalsoft.";
     });
+  // Reading progress and current section in the header.
+  const progress = document.querySelector(".progress");
+  const navLinks = [...document.querySelectorAll(".inline-nav a")];
+  const sectionIds = navLinks.map(a => a.getAttribute("href").slice(1));
+  const setCurrent = id => navLinks.forEach(a => {
+    if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "true");
+    else a.removeAttribute("aria-current");
+  });
+  const sectionIO = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
+    entries.forEach(entry => { if (entry.isIntersecting) setCurrent(entry.target.id); });
+  }, { rootMargin: "-45% 0px -50% 0px" }) : null;
+  sectionIds.forEach(id => { const s = document.getElementById(id); if (s && sectionIO) sectionIO.observe(s); });
+  addEventListener("scroll", () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    progress.style.transform = "scaleX(" + (max > 0 ? Math.min(1, scrollY / max) : 0).toFixed(4) + ")";
+  }, { passive: true });
+
+  // Typewriter role: the full role line first, then focus areas typed in turn.
+  const roleText = document.getElementById("role-text");
+  const roleLines = [
+    "Systems Architect and Open-Source AI Engineer",
+    "Designing enterprise architecture",
+    "Building local-first AI",
+    "Engineering edge systems"
+  ];
+  if (!reduceMotion && roleText) {
+    let line = 0;
+    let pos = roleLines[0].length;
+    let deleting = true;
+    const step = () => {
+      const text = roleLines[line];
+      if (deleting) {
+        pos--;
+        roleText.textContent = text.slice(0, pos);
+        if (pos === 0) { deleting = false; line = (line + 1) % roleLines.length; }
+        setTimeout(step, 30);
+      } else {
+        pos++;
+        roleText.textContent = roleLines[line].slice(0, pos);
+        if (pos === roleLines[line].length) { deleting = true; setTimeout(step, 2600); }
+        else setTimeout(step, 60);
+      }
+    };
+    setTimeout(step, 2600);
+  }
+
 })();

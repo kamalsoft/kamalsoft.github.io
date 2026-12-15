@@ -350,3 +350,26 @@ input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1p
 
 /* The contact block sits right above the footer, so it needs less bottom space */
 .section.contact { padding-bottom: 48px; }
+
+/* Reading progress along the top edge */
+.progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 50; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; }
+
+/* Current section in the header */
+.inline-nav a[aria-current="true"] { color: var(--ink); }
+.inline-nav a[aria-current="true"]::before { transform: scale(1); }
+
+/* Live figures */
+.stats {
+  margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px;
+  max-width: var(--wrap); padding: 32px max(var(--gutter), calc((100% - var(--wrap)) / 2 + var(--gutter)));
+  border-bottom: 1px solid var(--rule);
+}
+.stats div { display: grid; gap: 4px; }
+.stats dt { font-size: var(--t-sm); color: var(--muted); }
+.stats dd { margin: 0; font-family: var(--display); font-size: var(--t-xl); font-weight: 700; }
+
+/* Typewriter caret */
+.caret { display: inline-block; width: 0.5em; height: 1em; margin-left: 4px; vertical-align: -0.12em; background: currentColor; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.hero .role { min-height: 1.3em; }
+@media (prefers-reduced-motion: reduce) { .caret { animation: none; } }
