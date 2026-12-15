@@ -94,9 +94,11 @@ p { margin: 0 0 1em; max-width: 68ch; }
 .site-header nav a { color: var(--graphite); text-decoration: none; font-size: var(--t-sm); padding: 8px 0; }
 .site-header nav a:hover { color: var(--ink); }
 .theme {
-  min-height: 40px; padding: 0 14px; border: 1px solid var(--rule); border-radius: var(--radius);
-  background: var(--surface); color: var(--ink); font: inherit; font-size: var(--t-sm); cursor: pointer;
+  display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0;
+  border: 1px solid var(--rule); border-radius: var(--radius);
+  background: var(--surface); color: var(--ink); cursor: pointer;
 }
+.theme:hover { border-color: var(--graphite); }
 
 /* Layout */
 main, .site-footer { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
