@@ -363,3 +363,16 @@ input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1p
 @keyframes blink { 50% { opacity: 0; } }
 .hero .role { min-height: 1.3em; }
 @media (prefers-reduced-motion: reduce) { .caret { animation: none; } }
+
+/* About: a full-width band with a larger heading and a portrait that stays in view while you read */
+.section.about {
+  max-width: none; background: var(--surface);
+  padding: clamp(80px, 10vw, 128px) max(var(--gutter), calc((100% - var(--wrap)) / 2 + var(--gutter)));
+}
+.about-text h2 { font-size: clamp(2.25rem, 4vw, 3rem); margin-bottom: 28px; }
+.about .pull { font-size: clamp(1.6rem, 2.8vw, 2.25rem); line-height: 1.2; max-width: 30ch; margin-bottom: 0; }
+.about-cols p { font-size: 1.0625rem; }
+@media (min-width: 720px) {
+  .about { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 72px; }
+  .about-photo { max-width: 260px; position: sticky; top: 120px; }
+}
