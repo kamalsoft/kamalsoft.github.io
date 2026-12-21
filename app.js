@@ -264,8 +264,8 @@
   // Typewriter role: the full role line first, then focus areas typed in turn.
   const roleText = document.getElementById("role-text");
   const roleLines = [
-    "Systems Architect and Open-Source AI Engineer",
-    "Designing enterprise architecture",
+    "Forward Deployed Engineer · Principal Systems Engineer · Open-Source AI Builder",
+    "Enterprise modernization",
     "Building local-first AI",
     "Engineering edge systems"
   ];
