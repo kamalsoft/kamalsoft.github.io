@@ -3,7 +3,6 @@
   const body = document.body;
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = matchMedia("(pointer: fine)").matches;
-  const systemDark = matchMedia("(prefers-color-scheme: dark)");
   root.classList.add("js");
 
   function el(tag, cls, text) {
@@ -13,15 +12,18 @@
     return n;
   }
 
-  // Theme: follows the system setting until the visitor picks one. The choice is remembered in this browser.
-  const isDark = () => (root.dataset.theme ? root.dataset.theme === "dark" : systemDark.matches);
-  try {
-    const saved = localStorage.getItem("theme");
-    if (saved === "light" || saved === "dark") root.dataset.theme = saved;
-  } catch (e) { /* storage blocked: follow the system */ }
+  // Theme: light by default. The head script applies the saved choice before first paint; this keeps the toggle's label accurate.
+  const isDark = () => root.dataset.theme !== "light";
+  const labelThemeToggles = () => document.querySelectorAll(".theme-toggle").forEach(btn => {
+    const label = isDark() ? "Switch to light theme" : "Switch to dark theme";
+    btn.setAttribute("aria-label", label);
+    btn.title = label;
+  });
+  labelThemeToggles();
   document.querySelectorAll(".theme-toggle").forEach(btn => btn.addEventListener("click", () => {
     root.dataset.theme = isDark() ? "light" : "dark";
-    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) { /* storage blocked: the choice lasts for this visit only */ }
+    labelThemeToggles();
   }));
 
   // Content eases in as it scrolls into view. Without JavaScript, or with reduced motion, everything stays visible.
