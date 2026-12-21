@@ -198,7 +198,7 @@
   }
   more.addEventListener("click", () => { shown += PAGE; render(false); });
 
-  status.textContent = "Loading projects…";
+  // The status keeps the build snapshot text until the live data arrives (no spinner on first paint).
   // Saved list first (refreshed daily by a workflow), then the live API if the file is missing.
   const liveRepos = () => fetch("https://api.github.com/users/kamalsoft/repos?per_page=100&type=public&sort=updated")
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });

@@ -14,8 +14,10 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Kamaleshwaran Kothandan, Forward Deployed Engineer and Open-Source AI Builder">
   <meta property="og:description" content="Forward deployed engineer and open-source AI builder creating local-first AI software, developer tooling and edge systems.">
-  <meta property="og:url" content="https://kamalsoft.github.io/">
-  <meta property="og:image" content="https://kamalsoft.github.io/kamalesh-photo.jpeg">
+  <link rel="canonical" href="https://kamalesh.dev/">
+  <meta property="og:url" content="https://kamalesh.dev/">
+  <meta property="og:image" content="https://kamalesh.dev/kamalesh-photo.jpeg">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="color-scheme" content="dark light">
   <script>
     /* Apply the saved theme before first paint (light when nothing is saved). Nothing is sent anywhere. */
@@ -25,42 +27,50 @@
       document.documentElement.dataset.theme = t;
     })();
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://kamalesh.dev/#website",
+        "url": "https://kamalesh.dev/",
+        "name": "Kamaleshwaran Kothandan",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://kamalesh.dev/#person",
+        "name": "Kamaleshwaran Kothandan",
+        "url": "https://kamalesh.dev/",
+        "image": "https://kamalesh.dev/kamalesh-photo.jpeg",
+        "jobTitle": "Principal Systems Engineer",
+        "sameAs": [
+          "https://www.linkedin.com/in/kamalesh-k-3b55a518/",
+          "https://github.com/kamalsoft",
+          "https://dev.to/kamalsoft",
+          "https://www.youtube.com/@openSourceGenie"
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="geo-grid">
   <div class="progress" aria-hidden="true"></div>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header">
     <div class="brand">
       <a class="wordmark" href="#top" aria-label="KK, Kamaleshwaran Kothandan, home">KK</a>
-      <ul class="header-social">
-        <li><a href="https://www.linkedin.com/in/kamalesh-k-3b55a518/" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href="https://github.com/kamalsoft" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="https://dev.to/kamalsoft" target="_blank" rel="noopener">dev.to</a></li>
-        <li><a href="https://www.youtube.com/@openSourceGenie" target="_blank" rel="noopener">YouTube</a></li>
-      </ul>
     </div>
     <nav class="inline-nav" aria-label="Main">
-      <a href="#work">Work</a>
-      <a href="#projects">Projects</a>
-      <details class="nav-group">
-        <summary>Engineering</summary>
-        <div class="nav-panel">
-          <a href="#skills">AI skills</a>
-          <a href="#experience">Experience</a>
-          <a href="#stack">Stack</a>
-        </div>
-      </details>
-      <details class="nav-group">
-        <summary>Insights</summary>
-        <div class="nav-panel">
-          <a href="#writing">Writing</a>
-          <a href="#certifications">Certifications</a>
-        </div>
-      </details>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
+      <a href="#experience">Work</a>
+      <a href="#work">Products</a>
+      <a href="#skills">AI Skills</a>
+      <a href="#writing">Writing</a>
+      <a class="btn primary header-cta" href="#contact">Contact</a>
     </nav>
     <button class="theme-toggle header-theme" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
       <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -79,7 +89,8 @@
       <nav aria-label="Sections">
         <ul class="menu-links">
           <li><a href="#top">Home</a></li>
-          <li><a href="#work">Work</a></li>
+          <li><a href="#experience">Work</a></li>
+          <li><a href="#work">Products</a></li>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#skills">AI skills</a></li>
           <li><a href="#writing">Writing</a></li>
@@ -168,7 +179,7 @@
         <p class="section-kicker">Experience</p>
         <h2 id="experience-title">Professional experience</h2>
       </header>
-      <ul class="index-list card-grid cols-3">
+      <ul class="index-list card-grid cols-2">
         <li class="index-item">
           <div class="index-title">
             <h3>PaycenterHub</h3>
@@ -192,6 +203,17 @@
         </li>
         <li class="index-item">
           <div class="index-title">
+            <h3>RISE</h3>
+            <p>A credit-card application system with identity, duplicate and fraud checks on every application. Built on MVC, with WCF services for the application forms used by lead generators.</p>
+          </div>
+          <div class="index-meta"><span>Tech Lead</span><span>ASP.NET, MVC, jQuery, SQL Server 2008</span></div>
+        </li>
+      </ul>
+      <details class="collapse">
+        <summary class="btn">Full archive (11 roles)</summary>
+        <ul class="index-list card-grid cols-3">
+        <li class="index-item">
+          <div class="index-title">
             <h3>OCS (Online Catalog Systems)</h3>
             <p>An eCatalog for a large home-decor importer and wholesaler, with order and quotation handling, stock status checks and product search.</p>
           </div>
@@ -204,17 +226,6 @@
           </div>
           <div class="index-meta"><span>Tech Lead</span><span>ASP.NET, jQuery, SQL Server 2008</span></div>
         </li>
-        <li class="index-item">
-          <div class="index-title">
-            <h3>RISE</h3>
-            <p>A credit-card application system with identity, duplicate and fraud checks on every application. Built on MVC, with WCF services for the application forms used by lead generators.</p>
-          </div>
-          <div class="index-meta"><span>Tech Lead</span><span>ASP.NET, MVC, jQuery, SQL Server 2008</span></div>
-        </li>
-      </ul>
-      <details class="collapse">
-        <summary class="btn">Show 5 more</summary>
-        <ul class="index-list card-grid cols-3">
         <li class="index-item">
           <div class="index-title">
             <h3>eADM</h3>
@@ -321,8 +332,9 @@
         <label class="sr" for="lang">Filter by language</label>
         <select id="lang"><option value="">All languages</option></select>
       </div>
-      <p id="status" class="status" role="status">Loading projects…</p>
-      <ul id="grid" class="index-list"></ul>
+      <p id="status" class="status" role="status">Showing 10 of 49 projects.</p>
+      <!-- Build snapshot of the live feed (rendered 2026-12-21). The live loader in app.js replaces it on load. -->
+      <ul id="grid" class="index-list"><li class="index-item highlight"><div class="index-title"><p class="badge">Featured · GitHub Skills exercise on working with the Copilot cloud agent as a team.</p><h3><a href="https://github.com/kamalsoft/skills-expand-your-team-with-copilot" target="_blank" rel="noopener">skills-expand-your-team-with-copilot</a></h3><p>Exercise: Expand your team with GitHub Copilot cloud agent</p></div><div class="index-meta"><span class="lang">JavaScript</span><span>★ 1</span></div><div class="index-actions"><a class="btn" href="https://github.com/kamalsoft/skills-expand-your-team-with-copilot" target="_blank" rel="noopener">Repository</a></div></li><li class="index-item highlight"><div class="index-title"><p class="badge">Featured · Hands-free voice assistant for the Fitbit Versa 4, built on an Alexa skill, a FastAPI bridge and Gemini.</p><h3><a href="https://github.com/kamalsoft/buddy" target="_blank" rel="noopener">buddy</a></h3><p>Buddy is a hands-free voice assistant for the Fitbit Versa 4. An Alexa custom skill sends requests to a FastAPI bridge, which calls the OpenJarvis SDK and Google Gemini 3.5 Flash-Lite. Runs on a Mac behind cloudflared or on an InstaBox VM as a systemd service. Includes voice commands, timeout guards, setup docs and an MIT license. Personal project.</p></div><div class="index-meta"><span class="lang">Python</span><span>★ 0</span></div><div class="index-actions"><a class="btn" href="https://github.com/kamalsoft/buddy" target="_blank" rel="noopener">Repository</a></div></li><li class="index-item highlight"><div class="index-title"><p class="badge">Featured · Audits repos, skills, hooks and MCP servers for risk before you adopt them.</p><h3><a href="https://github.com/kamalsoft/repo-security-auditor" target="_blank" rel="noopener">repo-security-auditor</a></h3><p>Security auditor for repositories and third-party code. Reads the code without running it, finds vulnerabilities, data exfiltration, risky dependencies and agent misconfiguration, then gives a decision (REJECT, REVIEW BEFORE USE, USE WITH CONTROLS, USE) and a verdict, with evidence, before you adopt it. Checks skills, hooks and MCP servers as well.</p></div><div class="index-meta"><span class="lang">Python</span><span>★ 0</span></div><div class="index-actions"><a class="btn" href="https://github.com/kamalsoft/repo-security-auditor" target="_blank" rel="noopener">Repository</a></div></li><li class="index-item highlight"><div class="index-title"><p class="badge">Featured · GitHub Skills exercise on building applications with the Copilot CLI.</p><h3><a href="https://github.com/kamalsoft/skills-create-applications-with-the-copilot-cli" target="_blank" rel="noopener">skills-create-applications-with-the-copilot-cli</a></h3><p>Exercise: Create Applications with the Copilot CLI</p></div><div class="index-meta"><span class="lang">Other</span><span>★ 0</span></div><div class="index-actions"><a class="btn" href="https://github.com/kamalsoft/skills-create-applications-with-the-copilot-cli" target="_blank" rel="noopener">Repository</a></div></li><li class="index-item"><div class="index-title"><h3><a href="https://github.com/kamalsoft/Raspberry-Pi-Cheat-Sheet" target="_blank" rel="noopener">Raspberry-Pi-Cheat-Sheet</a></h3><p>No description yet.</p></div><div class="index-meta"><span class="lang">Other</span><span>★ 2</span></div><div class="index-actions"><a class="btn" href="https://github.com/kamalsoft/Raspberry-Pi-Cheat-Sheet" target="_blank" rel="noopener">Repository</a></div></li><li class="index-item"><div class="index-title"><h3><a href="https://github.com/kamalsoft/stock-tracker" target="_blank" rel="noopener">stock-tracker</a></h3><p>A comprehensive web application for tracking stocks, managing investment portfolios, and analyzing market data.</p></div><div class="index-meta"><span class="lang">Python</span><span>★ 2</span></div><div class="index-actions"><a class="btn" href="https://github.com/kamalsoft/stock-tracker" target="_blank" rel="noopener">Repository</a></div></li><li class="index-item"><div class="index-title"><h3><a href="https://github.com/kamalsoft/askDocCli" target="_blank" rel="noopener">askDocCli</a></h3><p>Transform Markdown docs into a fast, private, offline‑first knowledge assistant.</p></div><div class="index-meta"><span class="lang">JavaScript</span><span>★ 1</span></div><div class="index-actions"><a class="btn primary" href="https://ask-docs-nine.vercel.app" target="_blank" rel="noopener">Live site</a><a class="btn" href="https://github.com/kamalsoft/askDocCli" target="_blank" rel="noopener">Repository</a></div></li><li class="index-item"><div class="index-title"><h3><a href="https://github.com/kamalsoft/photobook-app" target="_blank" rel="noopener">photobook-app</a></h3><p>A modern, full-stack photobook application to organize, search, view, annotate, and collage images from your computer, Google Photos, and web URLs. Built with Node.js (Express), React (Material-UI), and industry best practices.</p></div><div class="index-meta"><span class="lang">JavaScript</span><span>★ 1</span></div><div class="index-actions"><a class="btn primary" href="https://photobook-app.vercel.app" target="_blank" rel="noopener">Live site</a><a class="btn" href="https://github.com/kamalsoft/photobook-app" target="_blank" rel="noopener">Repository</a></div></li><li class="index-item"><div class="index-title"><h3><a href="https://github.com/kamalsoft/transformer-embedding" target="_blank" rel="noopener">transformer-embedding</a></h3><p>A 100% local, high-performance CLI tool (ask-doc) for hybrid document search. Blends local Transformers.js (ONNX) dense embeddings with an array-classified, dynamic BM25 sparse index wrapper. Powered entirely by a customizable, schema-driven config.json ecosystem.</p></div><div class="index-meta"><span class="lang">TypeScript</span><span>★ 1</span></div><div class="index-actions"><a class="btn" href="https://github.com/kamalsoft/transformer-embedding" target="_blank" rel="noopener">Repository</a></div></li><li class="index-item"><div class="index-title"><h3><a href="https://github.com/kamalsoft/ai-dashcam" target="_blank" rel="noopener">ai-dashcam</a></h3><p>An open-source, thread-safe edge AI computer vision platform built for the Raspberry Pi 5. Features asynchronous video capture, lightweight real-time traffic object filtering via YOLOv8, and low-latency widescreen MJPEG live streaming via FastAPI.</p></div><div class="index-meta"><span class="lang">Python</span><span>★ 0</span></div><div class="index-actions"><a class="btn" href="https://github.com/kamalsoft/ai-dashcam" target="_blank" rel="noopener">Repository</a></div></li></ul>
       <button id="grid-more" class="btn more" type="button" hidden>Show more projects</button>
     </section>
 
@@ -389,8 +401,9 @@
         </li>
       </ul>
       <h3 class="subhead">On dev.to</h3>
-      <p id="articles-status" class="status" role="status">Loading articles…</p>
-      <ul id="articles" class="index-list"></ul>
+      <p id="articles-status" class="status" role="status"></p>
+      <!-- Build snapshot of the dev.to feed (rendered 2026-12-21). The live loader in app.js replaces it on load. -->
+      <ul id="articles" class="index-list"><li class="index-item"><div class="index-title"><h3><a href="https://dev.to/kamalsoft/i-built-cloud-compass-one-calm-place-for-google-drive-onedrive-and-dropbox-1c16" target="_blank" rel="noopener">I built Cloud Compass: one calm place for Google Drive, OneDrive, and Dropbox..</a></h3><p>I have files in Google Drive, OneDrive, and Dropbox. Every few months I lose an afternoon working out...</p></div><div class="index-meta"><span>Nov 2, 2026</span><span>buildinpublic, nextjs, privacy, showdev</span></div></li><li class="index-item"><div class="index-title"><h3><a href="https://dev.to/kamalsoft/navigating-multi-cloud-complexity-introducing-cloudcompass-5454" target="_blank" rel="noopener">Navigating Multi-Cloud Complexity: Introducing CloudCompass 🧭✨</a></h3><p>Streamline your enterprise infrastructure, cross-cloud navigation, and local-first workflows with CloudCompass—an open-source, theme-aware navigation framework built with Next.js, React, and Tailwind CSS.</p></div><div class="index-meta"><span>Nov 1, 2026</span><span>devops, cloud, webdev, opensource</span></div></li><li class="index-item"><div class="index-title"><h3><a href="https://dev.to/kamalsoft/beyond-get-and-post-why-the-new-http-query-method-rfc-10008-matters-for-modern-apis-2nh6" target="_blank" rel="noopener">Beyond GET and POST: Why the New HTTP QUERY Method (RFC 10008) Matters for Modern APIs</a></h3><p>For as long as most of us have built web applications, our data retrieval options have felt like a...</p></div><div class="index-meta"><span>Aug 1, 2026</span><span>webdev, techstandards, http, architecture</span></div></li><li class="index-item"><div class="index-title"><h3><a href="https://dev.to/kamalsoft/the-local-ai-revolution-is-here-and-it-runs-on-hardware-you-already-own-3eb2" target="_blank" rel="noopener">The Local AI Revolution Is Here — And It Runs on Hardware You Already Own</a></h3><p>On July 21, 2026, Raspberry Pi Press published a book called AI Projects with Raspberry Pi (The...</p></div><div class="index-meta"><span>Jul 25, 2026</span><span>ai, dotnet, opensource, raspberrypi</span></div></li><li class="index-item"><div class="index-title"><h3><a href="https://dev.to/kamalsoft/from-shelf-to-street-how-we-built-a-widescreen-ai-dashcam-using-a-raspberry-pi-5-and-yolov8-23j1" target="_blank" rel="noopener">Don't Buy It, Build It: Crafting an Open-Source, Edge-Computing AI Dashcam</a></h3><p>Preface   Every day, thousands of creative ideas sit completely dormant on workshop shelves...</p></div><div class="index-meta"><span>Jun 28, 2026</span><span>ai, computervision, iot, showdev</span></div></li></ul>
       <details class="collapse">
         <summary class="btn">View all articles</summary>
         <details class="collapse">
