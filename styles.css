@@ -298,6 +298,7 @@ input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1p
 }
 .footer-pills a:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .copy { margin: 0; font-size: var(--t-sm); opacity: .8; }
+.copy a { color: inherit; text-decoration-color: currentColor; }
 
 /* Breakpoints */
 @media (max-width: 719px) {

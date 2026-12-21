@@ -291,3 +291,6 @@
   }
 
 })();
+
+// Keep the footer year current.
+document.querySelectorAll(".copy-year").forEach(el => { el.textContent = new Date().getFullYear(); });
