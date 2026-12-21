@@ -206,6 +206,8 @@ p { margin: 0 0 1em; max-width: 66ch; }
   max-width: var(--wrap); margin: 0 auto;
   display: grid; gap: 48px;
 }
+/* Empty #intro target (kept for the Scroll link): no height of its own. */
+.intro:empty { padding: 0; }
 .statement {
   font-family: var(--display); font-weight: 600; font-size: clamp(1.9rem, 3.6vw, 3rem); line-height: 1.08; letter-spacing: -0.03em;
   max-width: none; margin: 0;
@@ -351,7 +353,7 @@ input:focus, select:focus { outline: 2px solid var(--color-focus); outline-offse
   .facts div { border-bottom: 0; padding-right: 20px; }
   .intro { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: start; }
   .statement { grid-column: 1 / span 8; }
-  .intro-side { grid-column: 9 / span 4; }
+  .intro-side { grid-column: 1 / span 4; }
   .index-item { grid-template-columns: minmax(0, 1fr) minmax(0, 14rem) auto; }
   .index-meta { text-align: right; justify-items: end; }
   .index-actions { justify-content: flex-end; }
@@ -424,7 +426,7 @@ input:focus, select:focus { outline: 2px solid var(--color-focus); outline-offse
 #work .index-title h3, #writing .index-item:first-child .index-title h3 { font-size: clamp(2rem, 3.4vw, 2.75rem); }
 
 /* Secondary heading inside a section, e.g. LinkedIn posts under Writing */
-.subhead { margin: 56px 0 0; font-family: var(--sans); font-size: var(--t-md); font-weight: 600; }
+.subhead { margin: 56px 0 16px;font-family: var(--sans); font-size: var(--t-md); font-weight: 600; }
 
 /* Smooth scrolling: anchors land below the fixed header, and content eases in as it scrolls into view */
 html { scroll-padding-top: 88px; }

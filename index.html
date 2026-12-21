@@ -130,22 +130,8 @@
     </section>
 
     <!-- Intro: asymmetric editorial layout -->
-    <section class="intro" id="intro" aria-label="Introduction">
-      <p class="statement">
-        <span class="line-mask"><span class="line-inner">I embed at the intersection of enterprise</span></span>
-        <span class="line-mask"><span class="line-inner">reality and applied AI, turning ambiguous</span></span>
-        <span class="line-mask"><span class="line-inner">problems into production-ready software.</span></span>
-      </p>
-      <div class="intro-side">
-        <ul class="focus-list">
-          <li>Forward Deployed Engineering</li>
-          <li>Enterprise Modernization</li>
-          <li>Applied &amp; Local-First AI</li>
-          <li>Edge Systems</li>
-        </ul>
-        <a class="magnet" href="#contact"><span>Contact</span></a>
-      </div>
-    </section>
+    <!-- Intro band removed: its four labels and Contact button were not meaningful as a standalone block. The empty section keeps the #intro target used by the hero Scroll link. -->
+    <section class="intro" id="intro"></section>
 
     <!-- About -->
     <section class="section about" id="about" aria-labelledby="about-title">
@@ -344,9 +330,10 @@
     <section class="section showcase" id="skills" aria-labelledby="skills-title">
       <header class="section-head">
         <p class="section-kicker">Agents</p>
-        <h2 id="skills-title">AI skills</h2>
+        <h2 id="skills-title">AI Skills &amp; Experiments</h2>
         <p class="lede-small">Reusable skills and workflows built for coding agents following the Agent Skills format.</p>
       </header>
+      <h3 class="subhead">Original AI skills</h3>
       <ul class="index-list card-grid cols-2">
         <li class="index-item">
           <div class="index-title">
@@ -362,6 +349,9 @@
           </div>
           <div class="index-meta"><span>Planning</span><span>PowerShell</span></div>
         </li>
+      </ul>
+      <h3 class="subhead">GitHub Skills exercises</h3>
+      <ul class="index-list card-grid cols-2">
         <li class="index-item">
           <div class="index-title">
             <h3><a href="https://github.com/kamalsoft/skills-create-applications-with-the-copilot-cli" target="_blank" rel="noopener">Creating applications with the Copilot CLI</a></h3>
@@ -383,16 +373,29 @@
     <section class="section showcase alt" id="writing" aria-labelledby="writing-title">
       <header class="section-head">
         <p class="section-kicker">Articles</p>
-        <h2 id="writing-title">Writing</h2>
+        <h2 id="writing-title">Writing &amp; Publications</h2>
         <p class="lede-small">Articles on dev.to, loaded live. <a href="https://dev.to/kamalsoft" target="_blank" rel="noopener">All posts on dev.to</a></p>
       </header>
-      <p id="articles-status" class="status" role="status">Loading articles…</p>
-      <ul id="articles" class="index-list"></ul>
-      <h3 class="subhead">On LinkedIn: governance, security and execution</h3>
-      <ul class="index-list">
+      <h3 class="subhead">Featured</h3>
+      <ul class="index-list card-grid cols-3">
         <li class="index-item">
           <div class="index-title"><h3><a href="https://lnkd.in/p/eAQR5e47" target="_blank" rel="noopener">Governing the Enterprise AI Execution Path</a></h3></div>
         </li>
+        <li class="index-item">
+          <div class="index-title"><h3><a href="https://lnkd.in/p/exZTNveb" target="_blank" rel="noopener">Memory Management in Agentic AI: A Garbage Collection Paradigm for LLM Architectures</a></h3></div>
+        </li>
+        <li class="index-item">
+          <div class="index-title"><h3><a href="https://lnkd.in/p/eQv7GbyH" target="_blank" rel="noopener">Why the Future of Agentic Workflows is Local, Open, and Self-Hosted</a></h3></div>
+        </li>
+      </ul>
+      <h3 class="subhead">On dev.to</h3>
+      <p id="articles-status" class="status" role="status">Loading articles…</p>
+      <ul id="articles" class="index-list"></ul>
+      <details class="collapse">
+        <summary class="btn">View all articles</summary>
+        <details class="collapse">
+          <summary class="btn">On LinkedIn: governance, security and execution</summary>
+          <ul class="index-list">
         <li class="index-item">
           <div class="index-title"><h3><a href="https://lnkd.in/p/eicxhyzV" target="_blank" rel="noopener">Where Intelligence Meets Governance</a></h3></div>
         </li>
@@ -405,10 +408,6 @@
         <li class="index-item">
           <div class="index-title"><h3><a href="https://lnkd.in/p/em8c9Xbv" target="_blank" rel="noopener">Why Traditional API Security Fails with AI (And How to Fix It)</a></h3></div>
         </li>
-      </ul>
-      <details class="collapse">
-        <summary class="btn">View all 15</summary>
-        <ul class="index-list">
         <li class="index-item">
           <div class="index-title"><h3><a href="https://lnkd.in/p/edY97wrN" target="_blank" rel="noopener">Why Every Developer Needs to Care About AI Security</a></h3></div>
         </li>
@@ -418,17 +417,13 @@
         <li class="index-item">
           <div class="index-title"><h3><a href="https://lnkd.in/p/eJFVGiKc" target="_blank" rel="noopener">Avoiding the Freight Train vs Envelope Problem in AI</a></h3></div>
         </li>
-        </ul>
-      <h3 class="subhead">On LinkedIn: systems design, agents and developer workflow</h3>
-        <ul class="index-list">
+          </ul>
+        </details>
+        <details class="collapse">
+          <summary class="btn">On LinkedIn: systems design, agents and developer workflow</summary>
+          <ul class="index-list">
         <li class="index-item">
           <div class="index-title"><h3><a href="https://lnkd.in/p/eN235Nz6" target="_blank" rel="noopener">Blueprint to Quality Control</a></h3></div>
-        </li>
-        <li class="index-item">
-          <div class="index-title"><h3><a href="https://lnkd.in/p/exZTNveb" target="_blank" rel="noopener">Memory Management in Agentic AI: A Garbage Collection Paradigm for LLM Architectures</a></h3></div>
-        </li>
-        <li class="index-item">
-          <div class="index-title"><h3><a href="https://lnkd.in/p/eQv7GbyH" target="_blank" rel="noopener">Why the Future of Agentic Workflows is Local, Open, and Self-Hosted</a></h3></div>
         </li>
         <li class="index-item">
           <div class="index-title"><h3><a href="https://lnkd.in/p/esd4xm8x" target="_blank" rel="noopener">Generative AI vs. Agentic AI</a></h3></div>
@@ -442,7 +437,8 @@
         <li class="index-item">
           <div class="index-title"><h3><a href="https://lnkd.in/p/emJMARHc" target="_blank" rel="noopener">Responsible AI with GitHub Copilot</a></h3></div>
         </li>
-        </ul>
+          </ul>
+        </details>
       </details>
     </section>
 
@@ -487,7 +483,7 @@
     <!-- Stack -->
     <section class="section" id="stack" aria-labelledby="stack-title">
       <header class="section-head">
-        <h2 id="stack-title">Stack</h2>
+        <h2 id="stack-title">Technology &amp; Engineering Practices</h2>
       </header>
       <div class="stack-grid">
         <div>

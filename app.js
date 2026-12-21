@@ -134,7 +134,8 @@
   }
 
   // Repos kept off the page. The site itself, and repos the owner has chosen to hide.
-  const HIDDEN = new Set(["kamalsoft.github.io", "kamalsoft", "fleetapp", "m3u-editor"]);
+  // resonique-server is shown as the "Server repo" link under Resonique, not as a separate card.
+  const HIDDEN = new Set(["kamalsoft.github.io", "kamalsoft", "fleetapp", "m3u-editor", "resonique-server"]);
 
   // Repos pinned to the top, with a note on why each matters.
   const HIGHLIGHT = {
