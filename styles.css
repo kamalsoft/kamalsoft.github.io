@@ -16,8 +16,6 @@
   --color-primary-soft: #29234D;
   --color-secondary: #45D5CE;
   --color-highlight: #B9A9FF;
-  --color-grid-dot: #3C3C72;
-  --color-grid-line: #2E2E5C;
   --color-link: #A99AFF;
   --color-focus: #B9A9FF;
   --color-on-primary: #101025;
@@ -42,8 +40,6 @@
   --color-primary-soft: #ECE8FF;
   --color-secondary: #168F8B;
   --color-highlight: #7058D8;
-  --color-grid-dot: #B4AED6;
-  --color-grid-line: #D5D0E8;
   --color-link: #604BC4;
   --color-focus: #7058D8;
   --color-on-primary: #FFFFFF;
@@ -190,7 +186,7 @@ p { margin: 0 0 1em; max-width: 66ch; }
 
 /* Hero: a clear landing. Name, one line on what I do, one action. */
 .hero {
-  position: relative; background: var(--glow), transparent; color: var(--hero-ink);
+  position: relative; background: var(--glow), var(--hero); color: var(--hero-ink);
   min-height: 78vh; min-height: 78svh;
   display: flex; flex-direction: column; justify-content: center;
   padding: 40px max(var(--gutter), calc((100% - var(--wrap)) / 2 + var(--gutter))) 72px;
@@ -319,7 +315,7 @@ input:focus, select:focus { outline: 2px solid var(--color-focus); outline-offse
 .contact-links a:hover { color: var(--accent); }
 
 /* Footer: dark, overlaps the page and parallaxes up into place */
-.site-footer { background: color-mix(in srgb, var(--dark) 88%, transparent); color: var(--on-dark); overflow: hidden; }
+.site-footer { background: var(--dark); color: var(--on-dark); overflow: hidden; }
 .footer-inner {
   padding: 48px var(--gutter) 24px; max-width: var(--wrap); margin: 0 auto;
   will-change: transform;
@@ -408,7 +404,7 @@ input:focus, select:focus { outline: 2px solid var(--color-focus); outline-offse
 
 /* About: a full-width band with a larger heading and a portrait that stays in view while you read */
 .section.about {
-  max-width: none; background: color-mix(in srgb, var(--surface) 78%, transparent);
+  max-width: none; background: var(--surface);
   padding: clamp(80px, 10vw, 128px) max(var(--gutter), calc((100% - var(--wrap)) / 2 + var(--gutter)));
 }
 .about-text h2 { font-size: clamp(2.25rem, 4vw, 3rem); margin-bottom: 28px; }
@@ -421,7 +417,7 @@ input:focus, select:focus { outline: 2px solid var(--color-focus); outline-offse
 
 /* Showcase sections: one treatment for Recent work, Open-source projects, AI skills and Writing */
 .section.showcase { max-width: none; padding: clamp(80px, 10vw, 120px) max(var(--gutter), calc((100% - var(--wrap)) / 2 + var(--gutter))); }
-.section.showcase.alt { background: color-mix(in srgb, var(--surface) 78%, transparent); }
+.section.showcase.alt { background: var(--surface); }
 .section-kicker { margin: 0 0 14px; color: var(--accent-text); font-size: var(--t-md); font-weight: 700; }
 .showcase .section-head { grid-template-columns: 1fr; margin-bottom: 48px; }
 .showcase .section-head .lede-small { justify-self: start; }
@@ -523,20 +519,3 @@ section[id] { scroll-margin-top: 88px; }
 [data-theme="light"] .header-theme .icon-moon { display: none; }
 [data-theme="light"] .header-theme .icon-sun { display: block; }
 @media (min-width: 720px) { .header-theme { display: inline-grid; } }
-
-/* Geometric grid-dot background. .geo-grid on <body> spreads it over the whole page: small dots on a
-   16px grid, with fine lines making 200 x 32 extended cells. Decorative only; sits behind the content. */
-.geo-grid { position: relative; isolation: isolate; }
-.geo-grid::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background-image:
-    radial-gradient(circle at 50% 50%, var(--color-grid-dot) 0.75px, transparent 1.1px),
-    linear-gradient(to right, var(--color-grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--color-grid-line) 1px, transparent 1px);
-  background-size: 16px 16px, 200px 100%, 100% 32px;
-}
-@media (max-width: 719px) { .geo-grid::before { background-size: 14px 14px, 160px 100%, 100% 28px; } }
-
-/* Header CTA: the single call to action in the top bar. */
-.inline-nav .header-cta { padding: 8px 16px; font-size: var(--t-sm); }
-.inline-nav .header-cta::before { display: none; }
