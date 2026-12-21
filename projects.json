@@ -1,5 +1,13 @@
 [
   {
+    "name": "skills-expand-your-team-with-copilot",
+    "description": "Exercise: Expand your team with GitHub Copilot cloud agent",
+    "language": "JavaScript",
+    "stargazers_count": 1,
+    "html_url": "https://github.com/kamalsoft/skills-expand-your-team-with-copilot",
+    "homepage": ""
+  },
+  {
     "name": "kamalsoft.github.io",
     "description": "",
     "language": "HTML",
@@ -141,14 +149,6 @@
     "language": "Rust",
     "stargazers_count": 0,
     "html_url": "https://github.com/kamalsoft/resonique-server",
-    "homepage": ""
-  },
-  {
-    "name": "skills-expand-your-team-with-copilot",
-    "description": "Exercise: Expand your team with GitHub Copilot cloud agent",
-    "language": "JavaScript",
-    "stargazers_count": 0,
-    "html_url": "https://github.com/kamalsoft/skills-expand-your-team-with-copilot",
     "homepage": ""
   },
   {
