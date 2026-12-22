@@ -236,7 +236,9 @@
         const item = el("li", "index-item");
         const title = el("div", "index-title");
         const h = el("h3");
-        h.append(Object.assign(el("a", "", a.title), { href: a.url, target: "_blank", rel: "noopener" }));
+        const link = el("a", "", a.title);
+        if (/^https:\/\//.test(a.url || "")) Object.assign(link, { href: a.url, target: "_blank", rel: "noopener" });
+        h.append(link);
         title.append(h, el("p", "", a.description || ""));
         const meta = el("div", "index-meta");
         meta.append(el("span", "", dateFmt.format(new Date(a.published_at))), el("span", "", (a.tag_list || []).join(", ")));
