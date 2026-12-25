@@ -1,19 +1,8 @@
 import { ScrollView, Text, View, StyleSheet } from 'react-native';
-import Head from 'expo-router/head';
-
-// Text copied verbatim from index.html #about (HTML entities decoded). Do not reword.
-const TITLE = 'About me | Kamaleshwaran Kothandan';
-const DESCRIPTION =
-  'A Principal Forward Deployed Engineer by profession and a hands-on builder by choice, I bridge high-stakes enterprise architecture with rapid, local-first AI deployment.';
 
 export default function About() {
   return (
     <>
-      <Head>
-        <title>{TITLE}</title>
-        <meta name="description" content={DESCRIPTION} />
-        <link rel="canonical" href="https://kamalesh.dev/about" />
-      </Head>
       <ScrollView contentContainerStyle={styles.page}>
         <View style={styles.wrap}>
           <Text accessibilityRole="header" style={styles.h1}>About me</Text>
