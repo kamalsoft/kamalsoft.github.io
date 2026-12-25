@@ -133,7 +133,7 @@ First inspect:
 
 Identify the current architecture and recommend the smallest possible implementation changes.
 
-Do not introduce another framework or replace existing infrastructure.
+Do not introduce another framework or replace existing infrastructure, except as approved in "Owner-approved change: React Native rewrite" at the end of this file.
 
 ## Required audit documents
 
@@ -662,7 +662,7 @@ Classify modifications:
 - State management changes.
 - Database modifications.
 
-HIGH-RISK changes are prohibited under this project scope.
+HIGH-RISK changes are prohibited under this project scope, except the items the owner approved in "Owner-approved change: React Native rewrite" at the end of this file.
 
 If an unavoidable issue requires a high-risk modification, STOP and obtain explicit approval.
 
@@ -780,3 +780,28 @@ Only after approval should you implement the redesign.
 - Light is the default theme. The visitor can switch to dark; the choice is stored in `localStorage` under `theme`. Nothing else is stored or sent.
 - The existing fonts (Courier Prime and Newsreader) are kept. Do not add font services without approval.
 - Keep every text item, link, anchor ID and data loader intact when changing presentation.
+
+---
+
+## Owner-approved change: React Native rewrite (2026-12-25)
+
+The owner of this file approved a rewrite of the site in React Native, and approved the route additions listed below. This section overrides the "no framework replacement", "no routing changes" and "HIGH RISK prohibited" rules above, for this scope only.
+
+**Still in force:**
+- All existing text, links, anchors, data loaders (`projects.json`, GitHub API, dev.to API), theme behaviour (`localStorage` key `theme`) and the Indigo Aurora design are preserved.
+- Existing routes stay. `/` remains the homepage. New routes are additions, not replacements.
+- Every page must be crawlable without JavaScript: prerendered HTML, unique `<title>`, description and canonical, listed in `sitemap.xml`. A client-only React Native web bundle does not meet this.
+- The Content-Security-Policy, the SEO head tags and the JSON-LD are kept in sync with any change, and the existing SEO docs under `docs/seo/` are updated.
+- Dependencies are added only as part of this rewrite and each one is listed in the rewrite's changelog.
+
+**Route priority (new pages, in build order):**
+1. `/about`: existing About section text.
+2. `/contact`: existing contact links and email.
+3. `/writing`: existing writing list (dev.to feed, with static fallback).
+4. `/forward-deployed-engineer`: only when there is enough existing text to avoid a thin page.
+5. `/enterprise-ai`: only when there is enough existing text to avoid a thin page.
+6. `/local-first-ai`: only when there is enough existing text to avoid a thin page.
+
+Project pages and article pages are not in scope yet. Analytics is not added. IndexNow is kept.
+
+**Stack and build decisions still need approval** before scaffolding: the framework layer (React Native with web target), the static export step, and how the GitHub Pages deploy changes.
