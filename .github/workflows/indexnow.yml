@@ -1,0 +1,30 @@
+name: IndexNow submit
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Submit sitemap URLs to IndexNow
+        env:
+          INDEXNOW_KEY: 6e53c91b39d2644bddbedeab72c26643
+        run: |
+          set -euo pipefail
+          HOST=kamalesh.dev
+          URLS=$(grep -oE '<loc>[^<]+</loc>' sitemap.xml | sed -E 's#</?loc>##g' | jq -R . | jq -s .)
+          BODY=$(jq -n --arg host "$HOST" --arg key "$INDEXNOW_KEY" \
+            --arg kl "https://$HOST/$INDEXNOW_KEY.txt" --argjson urls "$URLS" \
+            '{host: $host, key: $key, keyLocation: $kl, urlList: $urls}')
+          CODE=$(curl -sS -o /dev/null -w '%{http_code}' -X POST \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            --data "$BODY" https://api.indexnow.org/indexnow)
+          echo "IndexNow HTTP $CODE"
+          case "$CODE" in 200|202) ;; *) echo "IndexNow rejected the submission"; exit 1 ;; esac
