@@ -22,7 +22,7 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "build:web": "expo export --platform web && node scripts/inject-head.js && rm -f dist/projects.json && cp ../projects.json dist/projects.json"
+    "build:web": "expo export --platform web && node scripts/inject-head.js && rm -f dist/projects.json && cp ../projects.json dist/projects.json && cp ../sitemap.xml ../robots.txt ../og-image.png ../kamalesh-photo.jpeg ../6e53c91b39d2644bddbedeab72c26643.txt dist/"
   },
   "private": true
 }
