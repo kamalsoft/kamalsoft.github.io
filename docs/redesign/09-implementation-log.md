@@ -137,3 +137,10 @@ No new npm dependencies were added.
 - Added `BingSiteAuth.xml` to the build copy step, so the Bing verification file is served again.
 - Rollback: `git revert` the cleanup merge commit. The removed files are in history.
 - The `/skillpack` URLs on kamalsoft.github.io and kamalesh.dev now return 404.
+
+### Duplicates and /skillpack redirect (2026-12-26)
+
+- Removed root duplicates of files that are served from `app/`: `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `kamalesh-photo.jpeg`. They were byte-identical.
+- The build now copies `app/assets/kamalesh-photo.jpeg` to `/kamalesh-photo.jpeg`, because the structured data points there.
+- `/skillpack` on kamalesh.dev now serves a short page (`app/public/skillpack/index.html`) that redirects to `https://skillpack.kamalesh.dev/`. Canonical points there too.
+- Rollback: revert the merge commit.
