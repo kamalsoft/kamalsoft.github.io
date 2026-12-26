@@ -1,0 +1,154 @@
+{
+  "forward-deployed-engineer": {
+    "title": "Forward Deployed Engineer",
+    "lead": "Operating with a Forward Deployed Engineer mindset, I don't stop at blueprints or slide decks. I scope with stakeholders, enforce security and governance guardrails, write production code across the full stack (C#/.NET, Rust, C++, TypeScript, Python), and ship working systems that perform under real-world constraints: latency, privacy, compliance and zero-trust execution.",
+    "sections": [
+      {
+        "heading": "Forward Deployed & Enterprise Execution",
+        "paragraphs": [
+          "As a Senior Technology Analyst and Lead Systems Engineer, I partner with engineering and business teams to take systems from ambiguous problem statements to production under real-world load. My enterprise background centers on modernizing mission-critical Microsoft ecosystems (ASP.NET, .NET Framework, C#, Microsoft Azure) using Domain-Driven Design and distributed microservices, alongside API governance and secure, high-volume payment processing with the Aurus framework.",
+          "I focus on eliminating technical debt, embedding security guardrails from day one, and translating product goals (backed by CSPO/CSM and Six Sigma discipline) into shipped, maintainable systems."
+        ]
+      },
+      {
+        "heading": "What I do",
+        "items": [
+          {
+            "title": "Problem-to-production delivery",
+            "text": "Translate messy enterprise requirements into concrete technical specs and ship working full-stack implementations quickly."
+          },
+          {
+            "title": "Legacy modernization and integration",
+            "text": "Decouple monoliths, modernize .NET and Azure platforms, and integrate high-volume payment and data pipelines with minimal disruption."
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "label": "See the work",
+        "id": "work"
+      },
+      {
+        "label": "About me",
+        "id": "about"
+      }
+    ]
+  },
+  "enterprise-ai": {
+    "title": "Enterprise AI governance and security",
+    "lead": "Build execution guardrails, API security boundaries and audit workflows so agentic AI stays safe and controllable in production.",
+    "sections": [
+      {
+        "heading": "Writing on governance and security",
+        "items": [
+          {
+            "title": "Where Intelligence Meets Governance",
+            "url": "https://lnkd.in/p/eicxhyzV"
+          },
+          {
+            "title": "Beyond Prompt Guardrails",
+            "url": "https://lnkd.in/p/eRizdr76"
+          },
+          {
+            "title": "Why Your AI Strategy Needs Guardrails",
+            "url": "https://lnkd.in/p/eXvZdnCW"
+          },
+          {
+            "title": "Why Traditional API Security Fails with AI (And How to Fix It)",
+            "url": "https://lnkd.in/p/em8c9Xbv"
+          },
+          {
+            "title": "Why Every Developer Needs to Care About AI Security",
+            "url": "https://lnkd.in/p/edY97wrN"
+          },
+          {
+            "title": "What Happens When AI Agents Stop Asking for Permission? The Hidden Risks of the Agentic Ecosystem",
+            "url": "https://lnkd.in/p/e4-9k38d"
+          },
+          {
+            "title": "Avoiding the Freight Train vs Envelope Problem in AI",
+            "url": "https://lnkd.in/p/eJFVGiKc"
+          }
+        ]
+      },
+      {
+        "heading": "Featured",
+        "items": [
+          {
+            "title": "Governing the Enterprise AI Execution Path",
+            "url": "https://lnkd.in/p/eAQR5e47"
+          }
+        ]
+      },
+      {
+        "heading": "Approach",
+        "paragraphs": [
+          "I focus on eliminating technical debt, embedding security guardrails from day one, and translating product goals (backed by CSPO/CSM and Six Sigma discipline) into shipped, maintainable systems."
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "label": "Writing",
+        "id": "writing"
+      },
+      {
+        "label": "Contact",
+        "id": "contact"
+      }
+    ]
+  },
+  "local-first-ai": {
+    "title": "Local-first and edge AI deployment",
+    "lead": "Build low-latency inference, RAG and vector-search systems using Rust, C++, ONNX, Ollama and MCP, without mandatory cloud dependencies.",
+    "sections": [
+      {
+        "heading": "Local-First AI & Open-Source Engineering",
+        "paragraphs": [
+          "I build open-source tooling for local-first AI, agentic workflows and systems-level developer experience. Where data residency, latency or compliance block cloud round-trips, I design and deploy AI systems that run fast, privately and directly on local or edge hardware, with auditable execution paths and human-in-the-loop controls."
+        ]
+      },
+      {
+        "heading": "Products",
+        "products": [
+          {
+            "name": "Resonique",
+            "text": "A high-performance, local-first vector engine and client/server suite for low-latency semantic search and private AI workloads.",
+            "url": "https://resoniqueai.vercel.app",
+            "label": "Live site"
+          },
+          {
+            "name": "Cloud Compass",
+            "text": "One calm workspace for Google Drive, OneDrive and Dropbox. Browse, search and organize files across accounts, with every change gated behind explicit human approval. The AI assistant runs directly on-device.",
+            "url": "https://cloudcompass-five.vercel.app/welcome",
+            "label": "Demo site"
+          }
+        ]
+      },
+      {
+        "heading": "Writing",
+        "items": [
+          {
+            "title": "Why the Future of Agentic Workflows is Local, Open, and Self-Hosted",
+            "url": "https://lnkd.in/p/eQv7GbyH"
+          },
+          {
+            "title": "The Local AI Revolution Is Here — And It Runs on Hardware You Already Own",
+            "url": "https://dev.to/kamalsoft/the-local-ai-revolution-is-here-and-it-runs-on-hardware-you-already-own-3eb2"
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "label": "Products",
+        "id": "projects"
+      },
+      {
+        "label": "Writing",
+        "id": "writing"
+      }
+    ]
+  }
+}

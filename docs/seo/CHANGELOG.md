@@ -24,6 +24,12 @@
 - Deleted the empty, untracked `https:/kamalesh.dev/` directory (`rmdir`, which refuses non-empty folders).
 - `.gitignore` left unchanged.
 
-**Still open (not decided):** og-image optimisation (not in the defaults).
+## 2026-12-25 — IndexNow (owner approved)
+
+**Added:** IndexNow key file `6e53c91b39d2644bddbedeab72c26643.txt` and workflow `.github/workflows/indexnow.yml`. Details: `docs/seo/INDEXNOW_SETUP.md`.
+
+**Decisions recorded:** title kept. Analytics none. Project pages and articles none for now. The React Native rewrite and new routes are on hold: they need explicit approval, because CLAUDE.md prohibits replacing the framework and creating new pages needs unique content.
+
+**Still open:** og-image optimisation; new routes and the React Native question.
 
 **Rollback:** remove the one `twitter:image:alt` line from `index.html`.

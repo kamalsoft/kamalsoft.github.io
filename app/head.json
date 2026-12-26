@@ -1,0 +1,38 @@
+{
+  "/about": {
+    "title": "About me | Kamaleshwaran Kothandan",
+    "description": "A Principal Forward Deployed Engineer by profession and a hands-on builder by choice, I bridge high-stakes enterprise architecture with rapid, local-first AI deployment.",
+    "canonical": "https://kamalesh.dev/about"
+  },
+  "/": {
+    "title": "Kamaleshwaran Kothandan | Forward Deployed Engineer",
+    "description": "Forward deployed engineer and open-source AI builder turning enterprise problems into governed, local-first AI software, developer tooling and edge systems.",
+    "canonical": "https://kamalesh.dev/",
+    "extra": "<meta name=\"robots\" content=\"index, follow\">\n<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:title\" content=\"Kamaleshwaran Kothandan | Forward Deployed Engineer\">\n<meta property=\"og:description\" content=\"Forward deployed engineer and open-source AI builder turning enterprise problems into governed, local-first AI software, developer tooling and edge systems.\">\n<meta property=\"og:url\" content=\"https://kamalesh.dev/\">\n<meta property=\"og:image\" content=\"https://kamalesh.dev/og-image.png\">\n<meta property=\"og:site_name\" content=\"Kamalesh.dev\">\n<meta property=\"og:locale\" content=\"en_US\">\n<meta property=\"og:image:width\" content=\"1200\">\n<meta property=\"og:image:height\" content=\"630\">\n<meta property=\"og:image:alt\" content=\"Kamaleshwaran Kothandan, Forward Deployed Engineer\">\n<meta name=\"twitter:card\" content=\"summary_large_image\">\n<meta name=\"twitter:title\" content=\"Kamaleshwaran Kothandan | Forward Deployed Engineer\">\n<meta name=\"twitter:description\" content=\"Forward deployed engineer and open-source AI builder turning enterprise problems into governed, local-first AI software, developer tooling and edge systems.\">\n<meta name=\"twitter:image\" content=\"https://kamalesh.dev/og-image.png\">\n<script type=\"application/ld+json\">\n{\n\"@context\": \"https://schema.org\",\n\"@graph\": [\n{\n\"@type\": \"WebSite\",\n\"@id\": \"https://kamalesh.dev/#website\",\n\"url\": \"https://kamalesh.dev/\",\n\"name\": \"Kamaleshwaran Kothandan\",\n\"description\": \"Forward deployed engineer and open-source AI builder turning enterprise problems into governed, local-first AI software, developer tooling and edge systems.\",\n\"inLanguage\": \"en\"\n},\n{\n\"@type\": \"Person\",\n\"@id\": \"https://kamalesh.dev/#person\",\n\"name\": \"Kamaleshwaran Kothandan\",\n\"url\": \"https://kamalesh.dev/\",\n\"image\": \"https://kamalesh.dev/kamalesh-photo.jpeg\",\n\"jobTitle\": \"Principal Systems Engineer\",\n\"sameAs\": [\n\"https://www.linkedin.com/in/kamalesh-k-3b55a518/\",\n\"https://github.com/kamalsoft\",\n\"https://dev.to/kamalsoft\",\n\"https://www.youtube.com/@openSourceGenie\"\n]\n}\n]\n}\n</script>"
+  },
+  "/contact": {
+    "title": "Contact | Kamaleshwaran Kothandan",
+    "description": "Happy to talk about forward deployed engineering, enterprise modernization, governed local-first AI and developer tooling.",
+    "canonical": "https://kamalesh.dev/contact"
+  },
+  "/writing": {
+    "title": "Writing & Publications | Kamaleshwaran Kothandan",
+    "description": "Articles on dev.to, loaded live. Featured posts and LinkedIn posts on governance, security and execution, and systems design, agents and developer workflow.",
+    "canonical": "https://kamalesh.dev/writing"
+  },
+  "/forward-deployed-engineer": {
+    "title": "Forward Deployed Engineer | Kamaleshwaran Kothandan",
+    "description": "Operating with a Forward Deployed Engineer mindset, I don't stop at blueprints or slide decks.",
+    "canonical": "https://kamalesh.dev/forward-deployed-engineer"
+  },
+  "/enterprise-ai": {
+    "title": "Enterprise AI governance and security | Kamaleshwaran Kothandan",
+    "description": "Build execution guardrails, API security boundaries and audit workflows so agentic AI stays safe and controllable in production.",
+    "canonical": "https://kamalesh.dev/enterprise-ai"
+  },
+  "/local-first-ai": {
+    "title": "Local-first and edge AI deployment | Kamaleshwaran Kothandan",
+    "description": "Build low-latency inference, RAG and vector-search systems using Rust, C++, ONNX, Ollama and MCP, without mandatory cloud dependencies.",
+    "canonical": "https://kamalesh.dev/local-first-ai"
+  }
+}

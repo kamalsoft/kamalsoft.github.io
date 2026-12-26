@@ -1,0 +1,263 @@
+{
+  "whatIDo": [
+    {
+      "title": "Problem-to-production delivery",
+      "text": "Translate messy enterprise requirements into concrete technical specs and ship working full-stack implementations quickly."
+    },
+    {
+      "title": "Enterprise AI governance and security",
+      "text": "Build execution guardrails, API security boundaries and audit workflows so agentic AI stays safe and controllable in production."
+    },
+    {
+      "title": "Local-first and edge AI deployment",
+      "text": "Build low-latency inference, RAG and vector-search systems using Rust, C++, ONNX, Ollama and MCP, without mandatory cloud dependencies."
+    },
+    {
+      "title": "Legacy modernization and integration",
+      "text": "Decouple monoliths, modernize .NET and Azure platforms, and integrate high-volume payment and data pipelines with minimal disruption."
+    }
+  ],
+  "skills": [
+    {
+      "name": "repo-security-auditor",
+      "url": "https://github.com/kamalsoft/repo-security-auditor",
+      "text": "Audits a repository or third-party skill statically, without executing it, and returns a clear adoption verdict: reject, review before use, use with controls, or use. Inspects skills, hooks and MCP servers.",
+      "meta": [
+        "Security",
+        "Python"
+      ]
+    },
+    {
+      "name": "pc-skill",
+      "url": "https://github.com/kamalsoft/pc-skill",
+      "text": "Documentation-first project planning. Converts an idea into technical design docs and a single build brief a coding agent can execute end-to-end.",
+      "meta": [
+        "Planning",
+        "PowerShell"
+      ]
+    },
+    {
+      "name": "Creating applications with the Copilot CLI",
+      "url": "https://github.com/kamalsoft/skills-create-applications-with-the-copilot-cli",
+      "text": "A GitHub Skills exercise on building applications directly from the terminal with Copilot CLI.",
+      "meta": [
+        "Copilot",
+        "CLI"
+      ]
+    },
+    {
+      "name": "Expanding a team with Copilot",
+      "url": "https://github.com/kamalsoft/skills-expand-your-team-with-copilot",
+      "text": "A GitHub Skills exercise on collaborating with the Copilot cloud agent across a team.",
+      "meta": [
+        "Copilot",
+        "Cloud agent"
+      ]
+    }
+  ],
+  "writingFeatured": [
+    {
+      "title": "Governing the Enterprise AI Execution Path",
+      "url": "https://lnkd.in/p/eAQR5e47"
+    },
+    {
+      "title": "Memory Management in Agentic AI: A Garbage Collection Paradigm for LLM Architectures",
+      "url": "https://lnkd.in/p/exZTNveb"
+    },
+    {
+      "title": "Why the Future of Agentic Workflows is Local, Open, and Self-Hosted",
+      "url": "https://lnkd.in/p/eQv7GbyH"
+    }
+  ],
+  "linkedinGroups": [
+    {
+      "summary": "On LinkedIn: governance, security and execution",
+      "items": [
+        {
+          "title": "Where Intelligence Meets Governance",
+          "url": "https://lnkd.in/p/eicxhyzV"
+        },
+        {
+          "title": "Beyond Prompt Guardrails",
+          "url": "https://lnkd.in/p/eRizdr76"
+        },
+        {
+          "title": "Why Your AI Strategy Needs Guardrails",
+          "url": "https://lnkd.in/p/eXvZdnCW"
+        },
+        {
+          "title": "Why Traditional API Security Fails with AI (And How to Fix It)",
+          "url": "https://lnkd.in/p/em8c9Xbv"
+        },
+        {
+          "title": "Why Every Developer Needs to Care About AI Security",
+          "url": "https://lnkd.in/p/edY97wrN"
+        },
+        {
+          "title": "What Happens When AI Agents Stop Asking for Permission? The Hidden Risks of the Agentic Ecosystem",
+          "url": "https://lnkd.in/p/e4-9k38d"
+        },
+        {
+          "title": "Avoiding the Freight Train vs Envelope Problem in AI",
+          "url": "https://lnkd.in/p/eJFVGiKc"
+        }
+      ]
+    },
+    {
+      "summary": "On LinkedIn: systems design, agents and developer workflow",
+      "items": [
+        {
+          "title": "Blueprint to Quality Control",
+          "url": "https://lnkd.in/p/eN235Nz6"
+        },
+        {
+          "title": "Generative AI vs. Agentic AI",
+          "url": "https://lnkd.in/p/esd4xm8x"
+        },
+        {
+          "title": "The Developer’s Role is Evolving: From Code Author to Code Reviewer",
+          "url": "https://lnkd.in/p/edTcf_Cj"
+        },
+        {
+          "title": "Code as Problem-Solving Discipline for AI",
+          "url": "https://lnkd.in/p/ejkYvqsp"
+        },
+        {
+          "title": "Responsible AI with GitHub Copilot",
+          "url": "https://lnkd.in/p/emJMARHc"
+        }
+      ]
+    }
+  ],
+  "devtoStatic": [
+    {
+      "title": "I built Cloud Compass: one calm place for Google Drive, OneDrive, and Dropbox..",
+      "url": "https://dev.to/kamalsoft/i-built-cloud-compass-one-calm-place-for-google-drive-onedrive-and-dropbox-1c16",
+      "description": "I have files in Google Drive, OneDrive, and Dropbox. Every few months I lose an afternoon working out...",
+      "date": "Nov 2, 2026",
+      "tags": "buildinpublic, nextjs, privacy, showdev"
+    },
+    {
+      "title": "Navigating Multi-Cloud Complexity: Introducing CloudCompass 🧭✨",
+      "url": "https://dev.to/kamalsoft/navigating-multi-cloud-complexity-introducing-cloudcompass-5454",
+      "description": "Streamline your enterprise infrastructure, cross-cloud navigation, and local-first workflows with CloudCompass—an open-source, theme-aware navigation framework built with Next.js, React, and Tailwind CSS.",
+      "date": "Nov 1, 2026",
+      "tags": "devops, cloud, webdev, opensource"
+    },
+    {
+      "title": "Beyond GET and POST: Why the New HTTP QUERY Method (RFC 10008) Matters for Modern APIs",
+      "url": "https://dev.to/kamalsoft/beyond-get-and-post-why-the-new-http-query-method-rfc-10008-matters-for-modern-apis-2nh6",
+      "description": "For as long as most of us have built web applications, our data retrieval options have felt like a...",
+      "date": "Aug 1, 2026",
+      "tags": "webdev, techstandards, http, architecture"
+    },
+    {
+      "title": "The Local AI Revolution Is Here — And It Runs on Hardware You Already Own",
+      "url": "https://dev.to/kamalsoft/the-local-ai-revolution-is-here-and-it-runs-on-hardware-you-already-own-3eb2",
+      "description": "On July 21, 2026, Raspberry Pi Press published a book called AI Projects with Raspberry Pi (The...",
+      "date": "Jul 25, 2026",
+      "tags": "ai, dotnet, opensource, raspberrypi"
+    },
+    {
+      "title": "Don't Buy It, Build It: Crafting an Open-Source, Edge-Computing AI Dashcam",
+      "url": "https://dev.to/kamalsoft/from-shelf-to-street-how-we-built-a-widescreen-ai-dashcam-using-a-raspberry-pi-5-and-yolov8-23j1",
+      "description": "Preface   Every day, thousands of creative ideas sit completely dormant on workshop shelves...",
+      "date": "Jun 28, 2026",
+      "tags": "ai, computervision, iot, showdev"
+    }
+  ],
+  "certs": [
+    {
+      "name": "AI and Career Empowerment",
+      "issuer": "University of Maryland, Robert H. Smith School of Business (APAC Office)",
+      "issued": "Issued Sep 2026"
+    },
+    {
+      "name": "Generative Artificial Intelligence (AI)",
+      "issuer": "Databricks",
+      "issued": "Issued Oct 2025"
+    },
+    {
+      "name": "Generative AI Fundamentals (academy accreditation)",
+      "issuer": "Databricks Academy",
+      "issued": ""
+    },
+    {
+      "name": "Scrum Fundamentals Certified (SFC)",
+      "issuer": "VMEdu.com",
+      "issued": "Issued May 2022"
+    },
+    {
+      "name": "Six Sigma Yellow Belt",
+      "issuer": "6sigmastudy",
+      "issued": "Issued May 2022"
+    },
+    {
+      "name": "Certified Scrum Product Owner (CSPO)",
+      "issuer": "Scrum Alliance",
+      "issued": "Issued Oct 2020"
+    },
+    {
+      "name": "Certified ScrumMaster®",
+      "issuer": "Scrum Alliance",
+      "issued": "Issued Oct 2017"
+    }
+  ],
+  "stack": [
+    {
+      "group": "Enterprise and cloud",
+      "items": [
+        "ASP.NET",
+        ".NET Framework",
+        "C#",
+        "Microsoft Azure",
+        "Google Cloud (GCP)",
+        "Domain-Driven Design",
+        "Microservices",
+        "Aurus Payment Framework"
+      ]
+    },
+    {
+      "group": "AI and inference",
+      "items": [
+        "Agentic AI",
+        "Recursive Language Models",
+        "RAG",
+        "Model Context Protocol",
+        "Hugging Face Transformers",
+        "ONNX",
+        "Ollama",
+        "LiteLLM",
+        "LanceDB"
+      ]
+    },
+    {
+      "group": "Systems and web",
+      "items": [
+        "Rust",
+        "C and C++",
+        "Node.js",
+        "TypeScript",
+        "React and React Native",
+        "Blazor",
+        "Python",
+        "VS Code extensions",
+        "CLI and TUI"
+      ]
+    },
+    {
+      "group": "Data and edge",
+      "items": [
+        "SQL Server",
+        "PostgreSQL",
+        "MongoDB",
+        "Valkey",
+        "SQLite",
+        "Docker",
+        "Linux",
+        "Raspberry Pi",
+        "ESP32 and BLE"
+      ]
+    }
+  ]
+}

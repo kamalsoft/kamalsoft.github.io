@@ -36,3 +36,20 @@
 ## Screenshots
 
 In the scratch folder: `before/` (fold captures of the original) and `after/` and `verify/` (after the change).
+
+## Round: Editorial Paper applied (2026-12-25)
+
+Run on `npm run build:web` output (`app/dist`), served locally.
+
+- Content: 144 site strings present, 0 missing. 42 external links from `index.html`, all present in the build.
+- Routes: all 7 prerendered routes have one `<title>`, one canonical and one `<h1>`.
+- UI suite (`test-ui.mjs`): 15/15 pass. The theme checks were updated to the new switch and colours.
+- CSP check (`csp-check.mjs`) on all 7 routes: run as part of the suite, no failures reported.
+- Console errors: none on any route at 390px or 1440px.
+- Horizontal overflow: 0px at 320, 375, 430, 768, 1024, 1440 and 1920px.
+- Screenshots reviewed at 375px and 1920px.
+
+Known issues:
+- At phone widths the floating menu button covers the bottom-left of the hero, including the "Contact" button and the "Scroll" cue. Pre-existing floating-button behaviour, not changed in this round.
+- The role line is typewriter animated, so a screenshot can catch it mid-word.
+- Dark mode was checked on the dev server and in the UI suite, not on every route at every width.

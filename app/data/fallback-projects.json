@@ -1,0 +1,102 @@
+[
+  {
+    "name": "skills-expand-your-team-with-copilot",
+    "html_url": "https://github.com/kamalsoft/skills-expand-your-team-with-copilot",
+    "description": "Exercise: Expand your team with GitHub Copilot cloud agent",
+    "language": "JavaScript",
+    "stargazers_count": 1,
+    "homepage": "",
+    "featuredNote": "GitHub Skills exercise on working with the Copilot cloud agent as a team.",
+    "highlight": true
+  },
+  {
+    "name": "buddy",
+    "html_url": "https://github.com/kamalsoft/buddy",
+    "description": "Buddy is a hands-free voice assistant for the Fitbit Versa 4. An Alexa custom skill sends requests to a FastAPI bridge, which calls the OpenJarvis SDK and Google Gemini 3.5 Flash-Lite. Runs on a Mac behind cloudflared or on an InstaBox VM as a systemd service. Includes voice commands, timeout guards, setup docs and an MIT license. Personal project.",
+    "language": "Python",
+    "stargazers_count": 0,
+    "homepage": "",
+    "featuredNote": "Hands-free voice assistant for the Fitbit Versa 4, built on an Alexa skill, a FastAPI bridge and Gemini.",
+    "highlight": true
+  },
+  {
+    "name": "repo-security-auditor",
+    "html_url": "https://github.com/kamalsoft/repo-security-auditor",
+    "description": "Security auditor for repositories and third-party code. Reads the code without running it, finds vulnerabilities, data exfiltration, risky dependencies and agent misconfiguration, then gives a decision (REJECT, REVIEW BEFORE USE, USE WITH CONTROLS, USE) and a verdict, with evidence, before you adopt it. Checks skills, hooks and MCP servers as well.",
+    "language": "Python",
+    "stargazers_count": 0,
+    "homepage": "",
+    "featuredNote": "Audits repos, skills, hooks and MCP servers for risk before you adopt them.",
+    "highlight": true
+  },
+  {
+    "name": "skills-create-applications-with-the-copilot-cli",
+    "html_url": "https://github.com/kamalsoft/skills-create-applications-with-the-copilot-cli",
+    "description": "Exercise: Create Applications with the Copilot CLI",
+    "language": "Other",
+    "stargazers_count": 0,
+    "homepage": "",
+    "featuredNote": "GitHub Skills exercise on building applications with the Copilot CLI.",
+    "highlight": true
+  },
+  {
+    "name": "Raspberry-Pi-Cheat-Sheet",
+    "html_url": "https://github.com/kamalsoft/Raspberry-Pi-Cheat-Sheet",
+    "description": "No description yet.",
+    "language": "Other",
+    "stargazers_count": 2,
+    "homepage": "",
+    "featuredNote": null,
+    "highlight": false
+  },
+  {
+    "name": "stock-tracker",
+    "html_url": "https://github.com/kamalsoft/stock-tracker",
+    "description": "A comprehensive web application for tracking stocks, managing investment portfolios, and analyzing market data.",
+    "language": "Python",
+    "stargazers_count": 2,
+    "homepage": "",
+    "featuredNote": null,
+    "highlight": false
+  },
+  {
+    "name": "askDocCli",
+    "html_url": "https://github.com/kamalsoft/askDocCli",
+    "description": "Transform Markdown docs into a fast, private, offline‑first knowledge assistant.",
+    "language": "JavaScript",
+    "stargazers_count": 1,
+    "homepage": "https://ask-docs-nine.vercel.app",
+    "featuredNote": null,
+    "highlight": false
+  },
+  {
+    "name": "photobook-app",
+    "html_url": "https://github.com/kamalsoft/photobook-app",
+    "description": "A modern, full-stack photobook application to organize, search, view, annotate, and collage images from your computer, Google Photos, and web URLs. Built with Node.js (Express), React (Material-UI), and industry best practices.",
+    "language": "JavaScript",
+    "stargazers_count": 1,
+    "homepage": "https://photobook-app.vercel.app",
+    "featuredNote": null,
+    "highlight": false
+  },
+  {
+    "name": "transformer-embedding",
+    "html_url": "https://github.com/kamalsoft/transformer-embedding",
+    "description": "A 100% local, high-performance CLI tool (ask-doc) for hybrid document search. Blends local Transformers.js (ONNX) dense embeddings with an array-classified, dynamic BM25 sparse index wrapper. Powered entirely by a customizable, schema-driven config.json ecosystem.",
+    "language": "TypeScript",
+    "stargazers_count": 1,
+    "homepage": "",
+    "featuredNote": null,
+    "highlight": false
+  },
+  {
+    "name": "ai-dashcam",
+    "html_url": "https://github.com/kamalsoft/ai-dashcam",
+    "description": "An open-source, thread-safe edge AI computer vision platform built for the Raspberry Pi 5. Features asynchronous video capture, lightweight real-time traffic object filtering via YOLOv8, and low-latency widescreen MJPEG live streaming via FastAPI.",
+    "language": "Python",
+    "stargazers_count": 0,
+    "homepage": "",
+    "featuredNote": null,
+    "highlight": false
+  }
+]
