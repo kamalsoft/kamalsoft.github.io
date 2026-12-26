@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   update:
@@ -18,8 +19,17 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Commit the list if it changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add projects.json
-          git diff --cached --quiet || (git commit -m "Update project list" && git push)
+          if git diff --cached --quiet; then
+            echo "Project list unchanged"
+          else
+            git commit -m "Update project list"
+            git push
+            # Pushes made with GITHUB_TOKEN do not start other workflows, so start the deploy here.
+            gh workflow run deploy-pages.yml --ref main
+          fi
