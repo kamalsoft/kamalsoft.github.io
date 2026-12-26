@@ -129,3 +129,11 @@ No new npm dependencies were added.
 ### About photo (2026-12-25)
 
 - `app/components/About.js`: the wide-screen photo column is 340px (was 240px); the narrow-screen maximum is 400px (was 320px). The photo keeps its proportions.
+
+### Repo cleanup (2026-12-26)
+
+- Removed: `skillpack/` (now published from `kamalsoft/skill-pack`), the legacy root site (`index.html`, `styles.css`, `app.js`, `theme-init.js`, `fonts/`), `.nojekyll`, the `pre-*` snapshot copies and the `designbreakdown-*.png` previews, and three unused Courier Prime and Newsreader fonts plus `splash-icon.png`.
+- Kept: `backup/pre-react-native/index.html`.
+- Added `BingSiteAuth.xml` to the build copy step, so the Bing verification file is served again.
+- Rollback: `git revert` the cleanup merge commit. The removed files are in history.
+- The `/skillpack` URLs on kamalsoft.github.io and kamalesh.dev now return 404.
