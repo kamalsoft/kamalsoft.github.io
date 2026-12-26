@@ -1,5 +1,13 @@
 [
   {
+    "name": "skill-pack",
+    "description": "Recursive Language Model (RLM) skill pack for multi-file codebase analysis, featuring workflows for doc generation, refactoring plans, and security audits with shared corpus helpers. Pairs directly with the kamalsoft/vscode-rlm VS Code extension for customizable agent execution across repositories of any size. ",
+    "language": "TypeScript",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kamalsoft/skill-pack",
+    "homepage": "https://kamalsoft.github.io/skillpack/"
+  },
+  {
     "name": "skills-expand-your-team-with-copilot",
     "description": "Exercise: Expand your team with GitHub Copilot cloud agent",
     "language": "JavaScript",
