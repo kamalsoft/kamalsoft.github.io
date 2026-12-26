@@ -805,3 +805,11 @@ The owner of this file approved a rewrite of the site in React Native, and appro
 Project pages and article pages are not in scope yet. Analytics is not added. IndexNow is kept.
 
 **Stack and build decisions still need approval** before scaffolding: the framework layer (React Native with web target), the static export step, and how the GitHub Pages deploy changes.
+
+## Owner-approved change: remove the "About me" heading (2026-12-25)
+
+The owner approved removing the visible "About me" heading from the About section on `/`. Nothing else in that section changes: the lede, body, two columns, facts row and portrait keep their existing text. This is the approved removal of existing site text under this file, together with the "Scroll ↓" cue below.
+
+## Owner-approved change: remove the "Scroll ↓" cue (2026-12-25)
+
+The owner approved removing the "Scroll ↓" link from the hero on `/`. The `#intro` anchor target stays in place, so existing links to it keep working.

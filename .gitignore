@@ -1,3 +1,8 @@
 .claude/settings.local.json
 .DS_Store
 DS_Store
+/docs/redesign/*.html
+/docs/redesign/*.css
+/docs/redesign/snapshot/
+/docs/redesign/snapshot/*.png
+
