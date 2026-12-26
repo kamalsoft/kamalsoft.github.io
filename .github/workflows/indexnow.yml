@@ -1,8 +1,10 @@
 name: IndexNow submit
 
 on:
-  push:
-    branches: [main]
+  # Runs after the Pages deploy succeeds, so the URLs are live when they are submitted.
+  workflow_run:
+    workflows: ["Deploy site to GitHub Pages"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -10,9 +12,12 @@ permissions:
 
 jobs:
   submit:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
       - name: Submit sitemap URLs to IndexNow
         env:
           INDEXNOW_KEY: 6e53c91b39d2644bddbedeab72c26643
